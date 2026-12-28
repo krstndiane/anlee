@@ -162,6 +162,72 @@ button {
   line-height: 1.45;
 }
 
+.continue-hero .kicker {
+  margin-bottom: 10px;
+}
+
+.start-fresh {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.round-btn.next,
+.panel.next-round {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.round-tile {
+  padding: 10px;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.round-play {
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+}
+
+.round-play strong {
+  display: block;
+}
+
+.round-play > span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.round-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.round-options-btn,
+.round-flip-btn {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.round-options-btn {
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  color: #1c1008;
+}
+
+.round-flip-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
 .primary-btn,
 .ghost-btn {
   min-height: 52px;
@@ -304,8 +370,14 @@ button {
 
 .round-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 8px;
+}
+
+@media (min-width: 420px) {
+  .round-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .round-btn {

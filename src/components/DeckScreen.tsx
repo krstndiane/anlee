@@ -6,6 +6,7 @@ import {
   roundCount,
   studyPath,
 } from '../lib/decks'
+import { nextUnfinishedRound } from '../lib/session'
 import { masteryPercent } from '../lib/storage'
 import type { Deck, DeckProgress, Theme } from '../types'
 import { ThemeToggle } from './ThemeToggle'
@@ -21,6 +22,7 @@ type Props = {
 export function DeckScreen({ deck, progress, theme, onToggleTheme, onBack }: Props) {
   const mastery = masteryPercent(progress, deck.cards.length)
   const rounds = roundCount(deck.cards.length)
+  const nextRound = nextUnfinishedRound(progress, deck.cards.length)
 
   return (
     <div className="app-shell">
@@ -102,31 +104,39 @@ export function DeckScreen({ deck, progress, theme, onToggleTheme, onBack }: Pro
           const { start, end } = roundBounds(deck.cards.length, round)
           const key = `round-${round}`
           const done = progress.completedRounds.includes(key)
+          const next = !done && round === nextRound
           const masteredInRound = indicesForRound(deck.cards.length, round).filter((index) =>
             progress.mastered.includes(index),
           ).length
           return (
-            <div key={round} className="panel" style={{ padding: 10, margin: 0 }}>
+            <div key={round} className={`panel round-tile ${next ? 'next-round' : ''}`}>
               <a
-                className={`round-btn ${done ? 'done' : ''}`}
+                className={`round-play ${done ? 'done' : ''} ${next ? 'next' : ''}`}
                 href={playPath(deck.id, { kind: 'round', round })}
-                style={{ display: 'block', textDecoration: 'none', marginBottom: 8 }}
+                aria-label={`Open Options quiz for Round ${round}, cards ${start + 1} to ${end}`}
               >
                 <strong>
                   Round {round}
-                  {done ? ' ✓' : ''}
+                  {done ? ' ✓' : next ? ' · Next' : ''}
                 </strong>
                 <span>
                   Cards {start + 1}–{end} · {masteredInRound}/{end - start} mastered
                 </span>
               </a>
-              <a
-                className="ghost-btn"
-                href={studyPath(deck.id, { kind: 'round', round })}
-                style={{ display: 'grid', placeItems: 'center', textDecoration: 'none', minHeight: 44 }}
-              >
-                Flip round
-              </a>
+              <div className="round-actions">
+                <a
+                  className="round-options-btn"
+                  href={playPath(deck.id, { kind: 'round', round })}
+                >
+                  Options
+                </a>
+                <a
+                  className="round-flip-btn"
+                  href={studyPath(deck.id, { kind: 'round', round })}
+                >
+                  Flip
+                </a>
+              </div>
             </div>
           )
         })}

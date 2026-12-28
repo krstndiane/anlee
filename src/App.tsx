@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DeckScreen } from './components/DeckScreen'
 import { Home } from './components/Home'
 import { QuizScreen } from './components/QuizScreen'
@@ -6,13 +6,20 @@ import { StudyScreen } from './components/StudyScreen'
 import { deckPath, getDeck } from './lib/decks'
 import { navigate, parseHash } from './lib/hash'
 import {
+  lastPlayedFromSession,
+  continueQuizPath,
+  nextSessionAfterRound,
+  sessionMatchesFlip,
+  sessionMatchesPlay,
+} from './lib/session'
+import {
   addUnique,
   loadStore,
   removeValue,
   saveStore,
   toggleInList,
 } from './lib/storage'
-import type { DeckProgress, ProgressStore, Route, Theme } from './types'
+import type { DeckProgress, FlipSession, PlaySession, ProgressStore, Route, SavedSession, Theme } from './types'
 
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme
@@ -23,6 +30,14 @@ function applyTheme(theme: Theme) {
 export default function App() {
   const [store, setStore] = useState<ProgressStore>(() => loadStore())
   const [route, setRoute] = useState<Route>(() => parseHash(location.hash))
+  const storeRef = useRef(store)
+  storeRef.current = store
+
+  const persist = useCallback((next: ProgressStore) => {
+    storeRef.current = next
+    saveStore(next)
+    setStore(next)
+  }, [])
 
   useEffect(() => {
     applyTheme(store.theme)
@@ -36,6 +51,19 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  useEffect(() => {
+    const flush = () => saveStore(storeRef.current)
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flush()
+    }
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [])
+
   const deck = route.name === 'home' ? undefined : getDeck(route.deckId)
 
   const progress = useMemo(() => {
@@ -44,20 +72,54 @@ export default function App() {
   }, [deck, store.decks])
 
   function updateDeck(deckId: string, updater: (current: DeckProgress) => DeckProgress) {
-    setStore((current) => ({
-      ...current,
+    persist({
+      ...storeRef.current,
       decks: {
-        ...current.decks,
-        [deckId]: updater(current.decks[deckId]),
+        ...storeRef.current.decks,
+        [deckId]: updater(storeRef.current.decks[deckId]),
       },
-    }))
+    })
   }
 
-  function toggleTheme() {
-    setStore((current) => ({
+  const saveSession = useCallback((session: SavedSession | null) => {
+    const current = storeRef.current
+    const decksNext = { ...current.decks }
+    if (session) {
+      const deckProgress = decksNext[session.deckId]
+      if (deckProgress) {
+        decksNext[session.deckId] = {
+          ...deckProgress,
+          lastPlayed: lastPlayedFromSession(session),
+        }
+      }
+    }
+    persist({
       ...current,
-      theme: current.theme === 'dark' ? 'light' : 'dark',
-    }))
+      decks: decksNext,
+      session,
+    })
+  }, [persist])
+
+  const onPlaySession = useCallback(
+    (session: PlaySession) => {
+      if (session.done) return
+      saveSession(session)
+    },
+    [saveSession],
+  )
+
+  const onFlipSession = useCallback(
+    (session: FlipSession) => {
+      saveSession(session)
+    },
+    [saveSession],
+  )
+
+  function toggleTheme() {
+    persist({
+      ...storeRef.current,
+      theme: storeRef.current.theme === 'dark' ? 'light' : 'dark',
+    })
   }
 
   if (route.name !== 'home' && (!deck || !progress)) {
@@ -78,8 +140,13 @@ export default function App() {
       <Home
         theme={store.theme}
         progress={store.decks}
+        session={store.session}
         onToggleTheme={toggleTheme}
         onOpenDeck={(deckId) => navigate(deckPath(deckId))}
+        onContinue={() => {
+          if (store.session) navigate(continueQuizPath(store.session))
+        }}
+        onStartFresh={() => saveSession(null)}
       />
     )
   }
@@ -99,14 +166,20 @@ export default function App() {
   }
 
   if (route.name === 'play') {
+    const resume = sessionMatchesPlay(store.session, deck.id, route.scope)
+      ? (store.session as PlaySession)
+      : null
     return (
       <QuizScreen
+        key={`${deck.id}-${route.scope.kind}-${route.scope.kind === 'round' ? route.scope.round : ''}`}
         deck={deck}
         scope={route.scope}
         progress={progress}
         theme={store.theme}
         onToggleTheme={toggleTheme}
         onBack={() => navigate(deckPath(deck.id))}
+        resume={resume}
+        onSessionChange={onPlaySession}
         onAnswer={(cardIndex, correct) => {
           updateDeck(deck.id, (current) => {
             const streak = correct ? current.streak + 1 : 0
@@ -126,19 +199,31 @@ export default function App() {
               ? current.completedRounds
               : [...current.completedRounds, scopeId],
           }))
+          if (route.scope.kind === 'round') {
+            saveSession(nextSessionAfterRound(deck.id, route.scope.round, storeRef.current))
+          } else {
+            saveSession(null)
+          }
         }}
       />
     )
   }
 
+  const resume = sessionMatchesFlip(store.session, deck.id, route.scope)
+    ? (store.session as FlipSession)
+    : null
+
   return (
     <StudyScreen
+      key={`${deck.id}-study-${route.scope.kind}-${route.scope.kind === 'round' ? route.scope.round : ''}`}
       deck={deck}
       scope={route.scope}
       progress={progress}
       theme={store.theme}
       onToggleTheme={toggleTheme}
       onBack={() => navigate(deckPath(deck.id))}
+      resume={resume}
+      onSessionChange={onFlipSession}
       onGotIt={(cardIndex) => {
         updateDeck(deck.id, (current) => ({
           ...current,
