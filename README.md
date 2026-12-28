@@ -1,1 +1,51 @@
-# anlee
+# Anlee · CAIE Flashcards
+
+Mobile-first, unlimited-hearts flashcard game for Dia Aviles’s Certified Artificial Intelligence Engineer (CAIE) exam prep.
+
+The app ships with all 9 decks and 852 cards from `src/data/all-decks.json`, in the original Day 1 → Day 8B order. Card text is bundled verbatim.
+
+## Features
+
+- Home screen with mastery %, missed-card counts, and a **Day 1 · Round 2** quick start
+- Bite-sized rounds of 15 cards, full-deck play, and missed-card drills
+- Tap-to-answer quiz with 4 choices, instant feedback, and missed cards re-queued in the same round
+- `∞` Unlimited Hearts — no lockouts or wait timers
+- **← Previous Card** review and a **Cards / Look Back** drawer with tap-to-flip Q&A
+- Flip & memorize mode: flip, swipe, previous/next, Got it / Review again, shuffle, search, and star
+- Per-deck `localStorage` for mastery, missed cards, stars, streaks, and completed rounds
+- Dark-mode-first UI with a light/dark toggle and a warm orange accent
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the URL Vite prints (default `http://127.0.0.1:5173`).
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+`vite.config.ts` uses `base: './'`, so the `dist/` folder can be hosted on GitHub Pages, Vercel, or any static file host.
+
+## Data
+
+Decks live in `src/data/all-decks.json`:
+
+| Deck | Cards |
+| --- | ---: |
+| Day 1 | 177 |
+| Day 2 | 84 |
+| Day 3 | 85 |
+| Day 4 | 85 |
+| Day 5 | 82 |
+| Day 6 | 84 |
+| Day 7 | 85 |
+| Day 8A | 85 |
+| Day 8B | 85 |
+| **Total** | **852** |
