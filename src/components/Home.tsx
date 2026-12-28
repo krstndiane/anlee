@@ -1,16 +1,28 @@
 import { decks, playPath } from '../lib/decks'
+import { lastPlayedLabel, sessionLabel } from '../lib/session'
 import { masteryPercent } from '../lib/storage'
-import type { DeckProgress, Theme } from '../types'
+import type { DeckProgress, SavedSession, Theme } from '../types'
 import { ThemeToggle } from './ThemeToggle'
 
 type Props = {
   theme: Theme
   progress: Record<string, DeckProgress>
+  session: SavedSession | null
   onToggleTheme: () => void
   onOpenDeck: (deckId: string) => void
+  onContinue: () => void
+  onStartFresh: () => void
 }
 
-export function Home({ theme, progress, onToggleTheme, onOpenDeck }: Props) {
+export function Home({
+  theme,
+  progress,
+  session,
+  onToggleTheme,
+  onOpenDeck,
+  onContinue,
+  onStartFresh,
+}: Props) {
   const totalCards = decks.reduce((sum, deck) => sum + deck.cards.length, 0)
 
   return (
@@ -22,6 +34,18 @@ export function Home({ theme, progress, onToggleTheme, onOpenDeck }: Props) {
         </div>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </header>
+
+      {session ? (
+        <section className="hero continue-hero">
+          <div className="kicker">Pick up where you left off</div>
+          <button className="primary-btn" type="button" onClick={onContinue}>
+            {sessionLabel(session)}
+          </button>
+          <button className="ghost-btn start-fresh" type="button" onClick={onStartFresh}>
+            Start fresh
+          </button>
+        </section>
+      ) : null}
 
       <section className="hero">
         <h1>Unlimited hearts. Bite-sized rounds.</h1>
@@ -53,6 +77,9 @@ export function Home({ theme, progress, onToggleTheme, onOpenDeck }: Props) {
                 <span className={`chip ${deckProgress.missed.length ? 'miss' : ''}`}>
                   {deckProgress.missed.length} missed
                 </span>
+                {deckProgress.lastPlayed ? (
+                  <span className="chip accent">{lastPlayedLabel(deckProgress.lastPlayed)}</span>
+                ) : null}
               </div>
               <h2>{deck.deck_title}</h2>
               <div className="muted">{deck.modules}</div>

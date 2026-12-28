@@ -1,5 +1,6 @@
 import type { DeckProgress, ProgressStore, Theme } from '../types'
 import { decks } from './decks'
+import { sanitizeLastPlayed, sanitizeSession } from './session'
 
 const STORAGE_KEY = 'anlee-caie-progress-v1'
 
@@ -15,7 +16,7 @@ function emptyDeckProgress(): DeckProgress {
 }
 
 function emptyStore(): ProgressStore {
-  const store: ProgressStore = { theme: 'dark', decks: {} }
+  const store: ProgressStore = { theme: 'dark', decks: {}, session: null }
   for (const deck of decks) store.decks[deck.id] = emptyDeckProgress()
   return store
 }
@@ -40,6 +41,7 @@ function sanitizeDeck(raw: unknown, cardCount: number): DeckProgress {
     completedRounds: Array.isArray(value.completedRounds)
       ? [...new Set(value.completedRounds.filter((item) => typeof item === 'string'))]
       : [],
+    lastPlayed: sanitizeLastPlayed(value.lastPlayed),
   }
 }
 
@@ -50,7 +52,7 @@ export function loadStore(): ProgressStore {
     if (!raw) return fallback
     const parsed = JSON.parse(raw) as Partial<ProgressStore>
     const theme: Theme = parsed.theme === 'light' ? 'light' : 'dark'
-    const next: ProgressStore = { theme, decks: {} }
+    const next: ProgressStore = { theme, decks: {}, session: sanitizeSession(parsed.session) }
     for (const deck of decks) {
       next.decks[deck.id] = sanitizeDeck(parsed.decks?.[deck.id], deck.cards.length)
     }

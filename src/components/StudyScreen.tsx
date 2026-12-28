@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { indicesForRound, scopeLabel } from '../lib/decks'
 import { shuffle } from '../lib/quiz'
-import type { Deck, DeckProgress, StudyScope, Theme } from '../types'
+import type { Deck, DeckProgress, FlipSession, StudyScope, Theme } from '../types'
 import { LookBackDrawer } from './LookBackDrawer'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -15,6 +15,8 @@ type Props = {
   onGotIt: (cardIndex: number) => void
   onReviewAgain: (cardIndex: number) => void
   onToggleStar: (cardIndex: number) => void
+  resume?: FlipSession | null
+  onSessionChange: (session: FlipSession) => void
 }
 
 function studyIndices(deck: Deck, scope: StudyScope, progress: DeckProgress): number[] {
@@ -34,27 +36,47 @@ export function StudyScreen({
   onGotIt,
   onReviewAgain,
   onToggleStar,
+  resume,
+  onSessionChange,
 }: Props) {
+  const restored = Boolean(resume && resume.order.length > 0)
   const baseIndices = useMemo(
-    () => studyIndices(deck, scope, progress),
+    () => (resume && resume.order.length > 0 ? resume.order : studyIndices(deck, scope, progress)),
     // Freeze the starting list so starring/mastery updates do not reshuffle mid-session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [deck.id, scope.kind, scope.kind === 'round' ? scope.round : 0],
   )
 
-  const [order, setOrder] = useState<number[]>(baseIndices)
-  const [cursor, setCursor] = useState(0)
-  const [flipped, setFlipped] = useState(false)
-  const [query, setQuery] = useState('')
+  const [order, setOrder] = useState<number[]>(() => (restored && resume ? resume.order : baseIndices))
+  const [cursor, setCursor] = useState(() => (restored && resume ? resume.cursor : 0))
+  const [flipped, setFlipped] = useState(() => (restored && resume ? resume.flipped : false))
+  const [query, setQuery] = useState(() => (restored && resume ? resume.query : ''))
   const [lookBack, setLookBack] = useState(false)
   const touchX = useRef<number | null>(null)
+  const skipReset = useRef(restored)
 
   useEffect(() => {
+    if (skipReset.current) {
+      skipReset.current = false
+      return
+    }
     setOrder(baseIndices)
     setCursor(0)
     setFlipped(false)
     setQuery('')
   }, [baseIndices])
+
+  useEffect(() => {
+    onSessionChange({
+      kind: 'flip',
+      deckId: deck.id,
+      scope,
+      order,
+      cursor,
+      flipped,
+      query,
+    })
+  }, [cursor, deck.id, flipped, onSessionChange, order, query, scope])
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase()

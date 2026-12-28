@@ -7,12 +7,13 @@ The app ships with all 9 decks and 852 cards from `src/data/all-decks.json`, in 
 ## Features
 
 - Home screen with mastery %, missed-card counts, and a **Day 1 · Round 2** quick start
-- Bite-sized rounds of 15 cards, full-deck play, and missed-card drills
+- Bite-sized rounds of 15 cards, full-deck play, and missed-card drills. Each round tile has Options (4-choice quiz) and Flip, and the round header opens Options.
 - Tap-to-answer quiz with 4 choices, instant feedback, and missed cards re-queued in the same round
 - `∞` Unlimited Hearts — no lockouts or wait timers
 - **← Previous Card** review and a **Cards / Look Back** drawer with tap-to-flip Q&A
 - Flip & memorize mode: flip, swipe, previous/next, Got it / Review again, shuffle, search, and star
 - Per-deck `localStorage` for mastery, missed cards, stars, streaks, and completed rounds
+- Resume where you left off: Continue returns to the last quiz round and card after reloads or closed tabs
 - Dark-mode-first UI with a light/dark toggle and a warm orange accent
 
 ## Run locally

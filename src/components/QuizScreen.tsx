@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { indicesForRound, scopeKey, scopeLabel } from '../lib/decks'
 import { buildChoices, indicesForPlay, shuffle } from '../lib/quiz'
-import type { Deck, DeckProgress, HistoryItem, PlayScope, QuizChoice, Theme } from '../types'
+import type { Deck, DeckProgress, HistoryItem, PlayScope, PlaySession, QuizChoice, Theme } from '../types'
 import { LookBackDrawer } from './LookBackDrawer'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -14,6 +14,8 @@ type Props = {
   onBack: () => void
   onAnswer: (cardIndex: number, correct: boolean) => void
   onComplete: (scopeId: string) => void
+  resume?: PlaySession | null
+  onSessionChange: (session: PlaySession) => void
 }
 
 export function QuizScreen({
@@ -25,26 +27,32 @@ export function QuizScreen({
   onBack,
   onAnswer,
   onComplete,
+  resume,
+  onSessionChange,
 }: Props) {
+  const restored = Boolean(resume && resume.sessionCards.length > 0)
   const sessionCards = useMemo(() => {
+    if (resume && resume.sessionCards.length > 0) return resume.sessionCards
     const indices = indicesForPlay(deck.cards.length, progress.missed, scope, indicesForRound)
     return shuffle(indices)
     // Intentionally freeze the starting missed set for this session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deck.id, scopeKey(scope)])
 
-  const [queue, setQueue] = useState<number[]>(sessionCards)
-  const [choices, setChoices] = useState<QuizChoice[]>(() =>
-    sessionCards[0] !== undefined ? buildChoices(deck.cards, sessionCards[0]) : [],
-  )
-  const [selected, setSelected] = useState<string | null>(null)
-  const [history, setHistory] = useState<HistoryItem[]>([])
-  const [reviewOffset, setReviewOffset] = useState(0)
+  const [queue, setQueue] = useState<number[]>(() => (restored && resume ? resume.queue : sessionCards))
+  const [choices, setChoices] = useState<QuizChoice[]>(() => {
+    if (restored && resume) return resume.choices
+    return sessionCards[0] !== undefined ? buildChoices(deck.cards, sessionCards[0]) : []
+  })
+  const [selected, setSelected] = useState<string | null>(() => (restored && resume ? resume.selected : null))
+  const [history, setHistory] = useState<HistoryItem[]>(() => (restored && resume ? resume.history : []))
+  const [reviewOffset, setReviewOffset] = useState(() => (restored && resume ? resume.reviewOffset : 0))
   const [lookBack, setLookBack] = useState(false)
-  const [correctOnce, setCorrectOnce] = useState<number[]>([])
-  const [sessionMisses, setSessionMisses] = useState(0)
-  const [done, setDone] = useState(sessionCards.length === 0)
+  const [correctOnce, setCorrectOnce] = useState<number[]>(() => (restored && resume ? resume.correctOnce : []))
+  const [sessionMisses, setSessionMisses] = useState(() => (restored && resume ? resume.sessionMisses : 0))
+  const [done, setDone] = useState(() => (restored && resume ? resume.done : sessionCards.length === 0))
   const correctChoiceRef = useRef<HTMLButtonElement | null>(null)
+  const skipReset = useRef(restored)
 
   const currentIndex = queue[0]
   const reviewing = reviewOffset > 0
@@ -54,6 +62,10 @@ export function QuizScreen({
   const progressPct = uniqueTotal === 0 ? 0 : Math.round((uniqueDone / uniqueTotal) * 100)
 
   useEffect(() => {
+    if (skipReset.current) {
+      skipReset.current = false
+      return
+    }
     setQueue(sessionCards)
     setChoices(sessionCards[0] !== undefined ? buildChoices(deck.cards, sessionCards[0]) : [])
     setSelected(null)
@@ -69,6 +81,38 @@ export function QuizScreen({
     if (!selected || reviewing) return
     correctChoiceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }, [selected, reviewing])
+
+  useEffect(() => {
+    onSessionChange({
+      kind: 'play',
+      deckId: deck.id,
+      scope,
+      sessionCards,
+      queue,
+      choices,
+      selected,
+      history,
+      reviewOffset,
+      correctOnce,
+      sessionMisses,
+      streak: progress.streak,
+      done,
+    })
+  }, [
+    choices,
+    correctOnce,
+    deck.id,
+    done,
+    history,
+    onSessionChange,
+    progress.streak,
+    queue,
+    reviewOffset,
+    scope,
+    selected,
+    sessionCards,
+    sessionMisses,
+  ])
 
   function goNext(nextQueue: number[]) {
     setSelected(null)
