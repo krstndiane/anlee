@@ -8,21 +8,24 @@ import {
 } from '../lib/decks'
 import { nextUnfinishedRound } from '../lib/session'
 import { masteryPercent } from '../lib/storage'
-import type { Deck, DeckProgress, Theme } from '../types'
+import type { Deck, DeckProgress, SavedSession, Theme } from '../types'
 import { ThemeToggle } from './ThemeToggle'
 
 type Props = {
   deck: Deck
   progress: DeckProgress
   theme: Theme
+  session: SavedSession | null
   onToggleTheme: () => void
   onBack: () => void
 }
 
-export function DeckScreen({ deck, progress, theme, onToggleTheme, onBack }: Props) {
+export function DeckScreen({ deck, progress, theme, session, onToggleTheme, onBack }: Props) {
   const mastery = masteryPercent(progress, deck.cards.length)
   const rounds = roundCount(deck.cards.length)
-  const nextRound = nextUnfinishedRound(progress, deck.cards.length)
+  const inProgressRound =
+    session && session.deckId === deck.id && session.scope.kind === 'round' ? session.scope.round : null
+  const nextRound = inProgressRound ?? nextUnfinishedRound(progress, deck.cards.length)
 
   return (
     <div className="app-shell">

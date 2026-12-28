@@ -177,18 +177,15 @@ export function sessionLabel(session: SavedSession): string {
     return `Continue: ${day} · Missed cards · Card ${card}/${total}`
   }
 
-  const total = session.order.length || 1
-  const card = Math.min(total, session.cursor + 1)
   if (session.scope.kind === 'round') {
-    return `Continue: ${day} · Round ${session.scope.round} · Card ${card}/${total}`
-  }
-  if (session.scope.kind === 'all') {
-    return `Continue: ${day} · Full deck · Card ${card}/${total}`
+    const bounds = deck ? roundBounds(deck.cards.length, session.scope.round) : { start: 0, end: 15 }
+    const total = Math.max(1, bounds.end - bounds.start)
+    return `Continue: ${day} · Round ${session.scope.round} · Card 1/${total}`
   }
   if (session.scope.kind === 'missed') {
-    return `Continue: ${day} · Missed cards · Card ${card}/${total}`
+    return `Continue: ${day} · Missed cards · Card 1`
   }
-  return `Continue: ${day} · Full deck · Card 1/${deck?.cards.length ?? total}`
+  return `Continue: ${day} · Full deck · Card 1/${deck?.cards.length ?? 1}`
 }
 
 export function lastPlayedLabel(last: LastPlayed): string {

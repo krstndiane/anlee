@@ -45,7 +45,10 @@ export default function App() {
   }, [store])
 
   useEffect(() => {
-    const onHash = () => setRoute(parseHash(location.hash))
+    const onHash = () => {
+      setRoute(parseHash(location.hash))
+      window.scrollTo(0, 0)
+    }
     window.addEventListener('hashchange', onHash)
     if (!location.hash) location.hash = '#/'
     return () => window.removeEventListener('hashchange', onHash)
@@ -159,6 +162,7 @@ export default function App() {
         deck={deck}
         progress={progress}
         theme={store.theme}
+        session={store.session}
         onToggleTheme={toggleTheme}
         onBack={() => navigate('#/')}
       />
