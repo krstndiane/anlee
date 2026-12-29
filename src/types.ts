@@ -1,6 +1,10 @@
+export type CardPriority = 'high' | 'normal'
+
 export type Card = {
   question: string
   answer: string
+  priority?: CardPriority
+  topic?: string
 }
 
 export type Deck = {
@@ -8,7 +12,7 @@ export type Deck = {
   day: string
   deck_title: string
   modules: string
-  gizmo_url: string
+  gizmo_url?: string
   cards: Card[]
 }
 
@@ -22,12 +26,14 @@ export type PlayScope =
   | { kind: 'round'; round: number }
   | { kind: 'all' }
   | { kind: 'missed' }
+  | { kind: 'priority' }
 
 export type StudyScope =
   | { kind: 'round'; round: number }
   | { kind: 'all' }
   | { kind: 'missed' }
   | { kind: 'starred' }
+  | { kind: 'priority' }
 
 export type QuizChoice = {
   text: string

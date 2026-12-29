@@ -1,4 +1,4 @@
-import { decks, playPath } from '../lib/decks'
+import { dateLabelFor, decks, playPath, studyDecks } from '../lib/decks'
 import { lastPlayedLabel, sessionLabel } from '../lib/session'
 import { masteryPercent } from '../lib/storage'
 import type { DeckProgress, SavedSession, Theme } from '../types'
@@ -60,9 +60,10 @@ export function Home({
 
       <div className="section-label">All decks</div>
       <div className="deck-list">
-        {decks.map((deck) => {
+        {studyDecks().map((deck) => {
           const deckProgress = progress[deck.id]
           const mastery = masteryPercent(deckProgress, deck.cards.length)
+          const dateLabel = dateLabelFor(deck.id)
           return (
             <button
               key={deck.id}
@@ -72,6 +73,7 @@ export function Home({
             >
               <div className="deck-meta">
                 <span className="chip accent">{deck.day}</span>
+                {dateLabel ? <span className="chip date-chip">{dateLabel}</span> : null}
                 <span className="chip">{deck.cards.length} cards</span>
                 <span className="chip">{mastery}% mastery</span>
                 <span className={`chip ${deckProgress.missed.length ? 'miss' : ''}`}>

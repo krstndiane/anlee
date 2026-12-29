@@ -312,6 +312,28 @@ button {
   color: var(--danger);
 }
 
+.date-chip {
+  color: var(--text);
+}
+
+.priority-tag {
+  display: inline-flex;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.priority-panel {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
 .meter {
   height: 8px;
   border-radius: 999px;

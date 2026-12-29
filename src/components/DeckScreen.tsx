@@ -1,9 +1,11 @@
 import {
   ROUND_SIZE,
   indicesForRound,
+  highPriorityIndices,
   playPath,
   roundBounds,
   roundCount,
+  showPriorityCards,
   studyPath,
 } from '../lib/decks'
 import { nextUnfinishedRound } from '../lib/session'
@@ -26,6 +28,8 @@ export function DeckScreen({ deck, progress, theme, session, onToggleTheme, onBa
   const inProgressRound =
     session && session.deckId === deck.id && session.scope.kind === 'round' ? session.scope.round : null
   const nextRound = inProgressRound ?? nextUnfinishedRound(progress, deck.cards.length)
+  const priorityCount = highPriorityIndices(deck).length
+  const priorityAvailable = showPriorityCards(deck)
 
   return (
     <div className="app-shell">
@@ -99,6 +103,19 @@ export function DeckScreen({ deck, progress, theme, session, onToggleTheme, onBa
           Review missed
         </a>
       </div>
+      {priorityAvailable ? (
+        <div className="panel priority-panel">
+          <strong>Priority cards · {priorityCount}</strong>
+          <div className="round-actions">
+            <a className="round-options-btn" href={playPath(deck.id, { kind: 'priority' })}>
+              Options
+            </a>
+            <a className="round-flip-btn" href={studyPath(deck.id, { kind: 'priority' })}>
+              Flip
+            </a>
+          </div>
+        </div>
+      ) : null}
 
       <div className="section-label">Rounds of {ROUND_SIZE}</div>
       <div className="round-grid">

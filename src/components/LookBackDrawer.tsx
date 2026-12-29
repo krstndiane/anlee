@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { isHighPriority } from '../lib/decks'
 import type { Card } from '../types'
 
 type Props = {
@@ -34,7 +35,10 @@ export function LookBackDrawer({ title, cards, onClose }: Props) {
                 type="button"
                 onClick={() => setFlipped((prev) => ({ ...prev, [index]: !prev[index] }))}
               >
-                <span className="kicker">{showAnswer ? 'Answer' : `Card ${index + 1}`}</span>
+                <span className="kicker">
+                  {showAnswer ? 'Answer' : `Card ${index + 1}`}
+                  {isHighPriority(card) ? <span className="priority-tag">Priority</span> : null}
+                </span>
                 <strong>{showAnswer ? card.answer : card.question}</strong>
                 <span className="muted">{showAnswer ? 'Tap to see the question' : 'Tap to flip'}</span>
               </button>

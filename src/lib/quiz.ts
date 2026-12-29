@@ -37,10 +37,12 @@ export function buildChoices(cards: Card[], cardIndex: number): QuizChoice[] {
 export function indicesForPlay(
   cardCount: number,
   missed: number[],
-  scope: { kind: 'round'; round: number } | { kind: 'all' } | { kind: 'missed' },
+  scope: { kind: 'round'; round: number } | { kind: 'all' } | { kind: 'missed' } | { kind: 'priority' },
   roundIndices: (count: number, round: number) => number[],
+  priorityIndices: number[] = [],
 ): number[] {
   if (scope.kind === 'all') return Array.from({ length: cardCount }, (_, i) => i)
   if (scope.kind === 'missed') return missed.filter((index) => index >= 0 && index < cardCount)
+  if (scope.kind === 'priority') return priorityIndices.filter((index) => index >= 0 && index < cardCount)
   return roundIndices(cardCount, scope.round)
 }
