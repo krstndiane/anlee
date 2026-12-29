@@ -7,6 +7,40 @@ export const ROUND_SIZE = 15
 
 export const decks: Deck[] = data.decks
 
+export const STUDY_ORDER: { id: string; dateLabel: string }[] = [
+  { id: 'day-1', dateLabel: 'done Dec 28-29' },
+  { id: 'day-2', dateLabel: 'Dec 29' },
+  { id: 'test-taker-priorities', dateLabel: 'daily from Dec 30' },
+  { id: 'day-8a', dateLabel: 'Dec 30' },
+  { id: 'day-8b', dateLabel: 'Dec 31' },
+  { id: 'day-3', dateLabel: 'Jan 1' },
+  { id: 'day-4', dateLabel: 'Jan 2' },
+  { id: 'day-5', dateLabel: 'Jan 3' },
+  { id: 'day-6', dateLabel: 'Jan 4' },
+  { id: 'day-7', dateLabel: 'Jan 5' },
+]
+
+export function studyDecks(): Deck[] {
+  return STUDY_ORDER.map((item) => getDeck(item.id)).filter((deck): deck is Deck => Boolean(deck))
+}
+
+export function dateLabelFor(deckId: string): string | undefined {
+  return STUDY_ORDER.find((item) => item.id === deckId)?.dateLabel
+}
+
+export function highPriorityIndices(deck: Deck): number[] {
+  return deck.cards.flatMap((card, index) => (card.priority === 'high' ? [index] : []))
+}
+
+export function showPriorityCards(deck: Deck): boolean {
+  const high = highPriorityIndices(deck).length
+  return high > 0 && high < deck.cards.length
+}
+
+export function isHighPriority(card: { priority?: string }): boolean {
+  return card.priority === 'high'
+}
+
 export function getDeck(deckId: string): Deck | undefined {
   return decks.find((deck) => deck.id === deckId)
 }
@@ -40,12 +74,14 @@ export function scopeLabel(scope: PlayScope | StudyScope, deck: Deck): string {
   }
   if (scope.kind === 'all') return `Full deck · ${deck.cards.length} cards`
   if (scope.kind === 'missed') return 'Missed cards drill'
+  if (scope.kind === 'priority') return `Priority cards · ${highPriorityIndices(deck).length}`
   return 'Starred cards'
 }
 
 export function parsePlayScope(value: string): PlayScope | null {
   if (value === 'all') return { kind: 'all' }
   if (value === 'missed') return { kind: 'missed' }
+  if (value === 'priority') return { kind: 'priority' }
   const match = /^round-(\d+)$/.exec(value)
   if (!match) return null
   const round = Number(match[1])

@@ -2,11 +2,12 @@
 
 Mobile-first, unlimited-hearts flashcard game for Dia Aviles’s Certified Artificial Intelligence Engineer (CAIE) exam prep.
 
-The app ships with all 9 decks and 852 cards from `src/data/all-decks.json`, in the original Day 1 → Day 8B order. Card text is bundled verbatim.
+The app ships with 10 decks and 972 cards from `src/data/all-decks.json`. The original 9 decks keep the same card text and order. Card text is bundled verbatim.
 
 ## Features
 
-- Home screen with mastery %, missed-card counts, and a **Day 1 · Round 2** quick start
+- Home screen in study order with date labels, mastery %, missed-card counts, and a **Day 1 · Round 2** quick start
+- High-priority cards show a Priority tag, and mixed decks have a Priority cards drill with Options and Flip
 - Bite-sized rounds of 15 cards, full-deck play, and missed-card drills. Each round tile has Options (4-choice quiz) and Flip, and the round header opens Options.
 - Tap-to-answer quiz with 4 choices, instant feedback, and missed cards re-queued in the same round
 - `∞` Unlimited Hearts — no lockouts or wait timers
@@ -49,4 +50,5 @@ Decks live in `src/data/all-decks.json`:
 | Day 7 | 85 |
 | Day 8A | 85 |
 | Day 8B | 85 |
-| **Total** | **852** |
+| Test-Taker Priorities | 120 |
+| **Total** | **972** |

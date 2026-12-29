@@ -1,28 +1,35 @@
 import {
   ROUND_SIZE,
   indicesForRound,
+  highPriorityIndices,
   playPath,
   roundBounds,
   roundCount,
+  showPriorityCards,
   studyPath,
 } from '../lib/decks'
 import { nextUnfinishedRound } from '../lib/session'
 import { masteryPercent } from '../lib/storage'
-import type { Deck, DeckProgress, Theme } from '../types'
+import type { Deck, DeckProgress, SavedSession, Theme } from '../types'
 import { ThemeToggle } from './ThemeToggle'
 
 type Props = {
   deck: Deck
   progress: DeckProgress
   theme: Theme
+  session: SavedSession | null
   onToggleTheme: () => void
   onBack: () => void
 }
 
-export function DeckScreen({ deck, progress, theme, onToggleTheme, onBack }: Props) {
+export function DeckScreen({ deck, progress, theme, session, onToggleTheme, onBack }: Props) {
   const mastery = masteryPercent(progress, deck.cards.length)
   const rounds = roundCount(deck.cards.length)
-  const nextRound = nextUnfinishedRound(progress, deck.cards.length)
+  const inProgressRound =
+    session && session.deckId === deck.id && session.scope.kind === 'round' ? session.scope.round : null
+  const nextRound = inProgressRound ?? nextUnfinishedRound(progress, deck.cards.length)
+  const priorityCount = highPriorityIndices(deck).length
+  const priorityAvailable = showPriorityCards(deck)
 
   return (
     <div className="app-shell">
@@ -96,6 +103,19 @@ export function DeckScreen({ deck, progress, theme, onToggleTheme, onBack }: Pro
           Review missed
         </a>
       </div>
+      {priorityAvailable ? (
+        <div className="panel priority-panel">
+          <strong>Priority cards · {priorityCount}</strong>
+          <div className="round-actions">
+            <a className="round-options-btn" href={playPath(deck.id, { kind: 'priority' })}>
+              Options
+            </a>
+            <a className="round-flip-btn" href={studyPath(deck.id, { kind: 'priority' })}>
+              Flip
+            </a>
+          </div>
+        </div>
+      ) : null}
 
       <div className="section-label">Rounds of {ROUND_SIZE}</div>
       <div className="round-grid">

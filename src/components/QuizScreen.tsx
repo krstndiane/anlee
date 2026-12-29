@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { indicesForRound, scopeKey, scopeLabel } from '../lib/decks'
+import { highPriorityIndices, indicesForRound, isHighPriority, scopeKey, scopeLabel } from '../lib/decks'
 import { buildChoices, indicesForPlay, shuffle } from '../lib/quiz'
 import type { Deck, DeckProgress, HistoryItem, PlayScope, PlaySession, QuizChoice, Theme } from '../types'
 import { LookBackDrawer } from './LookBackDrawer'
@@ -33,7 +33,13 @@ export function QuizScreen({
   const restored = Boolean(resume && resume.sessionCards.length > 0)
   const sessionCards = useMemo(() => {
     if (resume && resume.sessionCards.length > 0) return resume.sessionCards
-    const indices = indicesForPlay(deck.cards.length, progress.missed, scope, indicesForRound)
+    const indices = indicesForPlay(
+      deck.cards.length,
+      progress.missed,
+      scope,
+      indicesForRound,
+      highPriorityIndices(deck),
+    )
     return shuffle(indices)
     // Intentionally freeze the starting missed set for this session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -217,6 +223,7 @@ export function QuizScreen({
     )
   }
 
+  const shownCard = deck.cards[reviewItem ? reviewItem.cardIndex : currentIndex]
   const shownQuestion = reviewItem ? reviewItem.question : deck.cards[currentIndex].question
   const shownChoices = reviewItem ? reviewItem.choices : choices
   const shownSelected = reviewItem ? reviewItem.selected : selected
@@ -255,6 +262,7 @@ export function QuizScreen({
       <section className="question-card">
         <div className="kicker">
           {reviewing ? 'Previous card' : 'Question'} · Card {cardNumber}
+          {isHighPriority(shownCard) ? <span className="priority-tag">Priority</span> : null}
         </div>
         <h2>{shownQuestion}</h2>
       </section>

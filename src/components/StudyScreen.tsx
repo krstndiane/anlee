@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { indicesForRound, scopeLabel } from '../lib/decks'
+import { highPriorityIndices, indicesForRound, isHighPriority, scopeLabel } from '../lib/decks'
 import { shuffle } from '../lib/quiz'
 import type { Deck, DeckProgress, FlipSession, StudyScope, Theme } from '../types'
 import { LookBackDrawer } from './LookBackDrawer'
@@ -23,6 +23,7 @@ function studyIndices(deck: Deck, scope: StudyScope, progress: DeckProgress): nu
   if (scope.kind === 'all') return deck.cards.map((_, index) => index)
   if (scope.kind === 'round') return indicesForRound(deck.cards.length, scope.round)
   if (scope.kind === 'missed') return progress.missed
+  if (scope.kind === 'priority') return highPriorityIndices(deck)
   return progress.starred
 }
 
@@ -171,7 +172,10 @@ export function StudyScreen({
               style={{ width: '100%', border: 0, padding: 0, background: 'transparent', color: 'inherit' }}
             >
               <div className="study-face">
-                <div className="kicker">Question · tap to flip</div>
+                <div className="kicker">
+                  Question · tap to flip
+                  {isHighPriority(card) ? <span className="priority-tag">Priority</span> : null}
+                </div>
                 <h2>{card.question}</h2>
               </div>
               <div className="study-face back">

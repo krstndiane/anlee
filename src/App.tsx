@@ -45,7 +45,10 @@ export default function App() {
   }, [store])
 
   useEffect(() => {
-    const onHash = () => setRoute(parseHash(location.hash))
+    const onHash = () => {
+      setRoute(parseHash(location.hash))
+      window.scrollTo(0, 0)
+    }
     window.addEventListener('hashchange', onHash)
     if (!location.hash) location.hash = '#/'
     return () => window.removeEventListener('hashchange', onHash)
@@ -102,7 +105,7 @@ export default function App() {
 
   const onPlaySession = useCallback(
     (session: PlaySession) => {
-      if (session.done) return
+      if (session.done || session.scope.kind === 'priority') return
       saveSession(session)
     },
     [saveSession],
@@ -110,6 +113,7 @@ export default function App() {
 
   const onFlipSession = useCallback(
     (session: FlipSession) => {
+      if (session.scope.kind === 'priority') return
       saveSession(session)
     },
     [saveSession],
@@ -159,6 +163,7 @@ export default function App() {
         deck={deck}
         progress={progress}
         theme={store.theme}
+        session={store.session}
         onToggleTheme={toggleTheme}
         onBack={() => navigate('#/')}
       />
@@ -178,7 +183,7 @@ export default function App() {
         theme={store.theme}
         onToggleTheme={toggleTheme}
         onBack={() => navigate(deckPath(deck.id))}
-        resume={resume}
+        resume={route.scope.kind === 'priority' ? null : resume}
         onSessionChange={onPlaySession}
         onAnswer={(cardIndex, correct) => {
           updateDeck(deck.id, (current) => {
@@ -193,6 +198,7 @@ export default function App() {
           })
         }}
         onComplete={(scopeId) => {
+          if (route.scope.kind === 'priority') return
           updateDeck(deck.id, (current) => ({
             ...current,
             completedRounds: current.completedRounds.includes(scopeId)
@@ -222,7 +228,7 @@ export default function App() {
       theme={store.theme}
       onToggleTheme={toggleTheme}
       onBack={() => navigate(deckPath(deck.id))}
-      resume={resume}
+      resume={route.scope.kind === 'priority' ? null : resume}
       onSessionChange={onFlipSession}
       onGotIt={(cardIndex) => {
         updateDeck(deck.id, (current) => ({

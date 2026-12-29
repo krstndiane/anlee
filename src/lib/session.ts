@@ -48,7 +48,7 @@ function isHistory(value: unknown): value is HistoryItem[] {
 function parsePlayScope(raw: unknown): PlayScope | null {
   if (!raw || typeof raw !== 'object') return null
   const scope = raw as PlayScope
-  if (scope.kind === 'all' || scope.kind === 'missed') return { kind: scope.kind }
+  if (scope.kind === 'all' || scope.kind === 'missed' || scope.kind === 'priority') return { kind: scope.kind }
   if (scope.kind === 'round' && Number.isInteger(scope.round) && scope.round >= 1) {
     return { kind: 'round', round: scope.round }
   }
@@ -147,6 +147,7 @@ export function continueQuizPath(session: SavedSession): string {
     return playPath(session.deckId, { kind: 'round', round: session.scope.round })
   }
   if (session.scope.kind === 'missed') return playPath(session.deckId, { kind: 'missed' })
+  if (session.scope.kind === 'priority') return playPath(session.deckId, { kind: 'priority' })
   return playPath(session.deckId, { kind: 'all' })
 }
 
@@ -159,6 +160,9 @@ function playTotal(session: Extract<SavedSession, { kind: 'play' }>): number {
     return Math.max(1, end - start)
   }
   if (session.scope.kind === 'all') return deck.cards.length
+  if (session.scope.kind === 'priority') {
+    return Math.max(1, deck.cards.filter((card) => card.priority === 'high').length)
+  }
   return Math.max(1, deck.cards.length)
 }
 
@@ -174,32 +178,34 @@ export function sessionLabel(session: SavedSession): string {
     if (session.scope.kind === 'all') {
       return `Continue: ${day} · Full deck · Card ${card}/${total}`
     }
+    if (session.scope.kind === 'priority') {
+      return `Continue: ${day} · Priority cards · Card ${card}/${total}`
+    }
     return `Continue: ${day} · Missed cards · Card ${card}/${total}`
   }
 
-  const total = session.order.length || 1
-  const card = Math.min(total, session.cursor + 1)
   if (session.scope.kind === 'round') {
-    return `Continue: ${day} · Round ${session.scope.round} · Card ${card}/${total}`
-  }
-  if (session.scope.kind === 'all') {
-    return `Continue: ${day} · Full deck · Card ${card}/${total}`
+    const bounds = deck ? roundBounds(deck.cards.length, session.scope.round) : { start: 0, end: 15 }
+    const total = Math.max(1, bounds.end - bounds.start)
+    return `Continue: ${day} · Round ${session.scope.round} · Card 1/${total}`
   }
   if (session.scope.kind === 'missed') {
-    return `Continue: ${day} · Missed cards · Card ${card}/${total}`
+    return `Continue: ${day} · Missed cards · Card 1`
   }
-  return `Continue: ${day} · Full deck · Card 1/${deck?.cards.length ?? total}`
+  return `Continue: ${day} · Full deck · Card 1/${deck?.cards.length ?? 1}`
 }
 
 export function lastPlayedLabel(last: LastPlayed): string {
   if (last.kind === 'play') {
     if (last.scope.kind === 'round') return `Last: Round ${last.scope.round} · Card ${last.card}/${last.total}`
     if (last.scope.kind === 'all') return `Last: Full deck · Card ${last.card}/${last.total}`
+    if (last.scope.kind === 'priority') return `Last: Priority · Card ${last.card}/${last.total}`
     return `Last: Missed · Card ${last.card}/${last.total}`
   }
   if (last.scope.kind === 'round') return `Last: Flip Round ${last.scope.round} · Card ${last.card}/${last.total}`
   if (last.scope.kind === 'all') return `Last: Flip · Card ${last.card}/${last.total}`
   if (last.scope.kind === 'missed') return `Last: Flip missed · Card ${last.card}/${last.total}`
+  if (last.scope.kind === 'priority') return `Last: Flip priority · Card ${last.card}/${last.total}`
   return `Last: Starred · Card ${last.card}/${last.total}`
 }
 
