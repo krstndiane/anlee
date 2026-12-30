@@ -10,10 +10,16 @@ export function shuffle<T>(items: T[], random: () => number = Math.random): T[] 
 }
 
 export function buildChoices(cards: Card[], cardIndex: number): QuizChoice[] {
-  const correct = cards[cardIndex].answer
+  const card = cards[cardIndex]
+  const stored = card.options?.filter((text) => text.trim().length > 0) ?? []
+  if (stored.length >= 2 && stored.includes(card.answer)) {
+    return shuffle(stored.map((text) => ({ text, correct: text === card.answer })))
+  }
+
+  const correct = card.answer
   const targetLen = correct.length
   const pool = cards
-    .map((card, index) => ({ index, answer: card.answer, delta: Math.abs(card.answer.length - targetLen) }))
+    .map((item, index) => ({ index, answer: item.answer, delta: Math.abs(item.answer.length - targetLen) }))
     .filter((item) => item.index !== cardIndex && item.answer !== correct)
     .sort((a, b) => a.delta - b.delta)
 

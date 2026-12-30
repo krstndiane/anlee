@@ -58,6 +58,7 @@ export function QuizScreen({
   const [sessionMisses, setSessionMisses] = useState(() => (restored && resume ? resume.sessionMisses : 0))
   const [done, setDone] = useState(() => (restored && resume ? resume.done : sessionCards.length === 0))
   const correctChoiceRef = useRef<HTMLButtonElement | null>(null)
+  const explanationRef = useRef<HTMLElement | null>(null)
   const skipReset = useRef(restored)
 
   const currentIndex = queue[0]
@@ -85,7 +86,8 @@ export function QuizScreen({
 
   useEffect(() => {
     if (!selected || reviewing) return
-    correctChoiceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    const target = explanationRef.current ?? correctChoiceRef.current
+    target?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }, [selected, reviewing])
 
   useEffect(() => {
@@ -264,7 +266,7 @@ export function QuizScreen({
           {reviewing ? 'Previous card' : 'Question'} · Card {cardNumber}
           {isHighPriority(shownCard) ? <span className="priority-tag">Priority</span> : null}
         </div>
-        <h2>{shownQuestion}</h2>
+        <h2 className="question-text">{shownQuestion}</h2>
       </section>
 
       <div className="choices">
@@ -288,6 +290,13 @@ export function QuizScreen({
           )
         })}
       </div>
+
+      {shownSelected && shownCard.explanation ? (
+        <section className="explanation-card" ref={explanationRef}>
+          <div className="kicker">Explanation</div>
+          <p>{shownCard.explanation}</p>
+        </section>
+      ) : null}
 
       <div className="play-actions">
         {selected && !reviewing ? (

@@ -5,6 +5,8 @@ export type Card = {
   answer: string
   priority?: CardPriority
   topic?: string
+  options?: string[]
+  explanation?: string
 }
 
 export type Deck = {

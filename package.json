@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Mobile-first CAIE flashcard game with unlimited hearts, preloaded with 9 exam-prep decks.",
+  "description": "Mobile-first CAIE flashcard game with unlimited hearts, preloaded with exam-prep decks.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

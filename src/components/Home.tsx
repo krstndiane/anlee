@@ -1,4 +1,4 @@
-import { dateLabelFor, decks, playPath, studyDecks } from '../lib/decks'
+import { dateLabelFor, decks, FOCUS_DECK_ID, playPath, studyDecks } from '../lib/decks'
 import { lastPlayedLabel, sessionLabel } from '../lib/session'
 import { masteryPercent } from '../lib/storage'
 import type { DeckProgress, SavedSession, Theme } from '../types'
@@ -53,8 +53,8 @@ export function Home({
           Dia Aviles · Certified Artificial Intelligence Engineer (CAIE). {decks.length} decks,{' '}
           {totalCards} cards, Gizmo-style tap-to-answer with no lockouts.
         </p>
-        <a className="primary-btn" href={playPath('day-1', { kind: 'round', round: 2 })} style={{ display: 'grid', placeItems: 'center', textDecoration: 'none' }}>
-          Quick start · Day 1 · Round 2
+        <a className="primary-btn" href={playPath(FOCUS_DECK_ID, { kind: 'round', round: 1 })} style={{ display: 'grid', placeItems: 'center', textDecoration: 'none' }}>
+          Quick start · Focus · Round 1
         </a>
       </section>
 
@@ -67,12 +67,13 @@ export function Home({
           return (
             <button
               key={deck.id}
-              className="deck-card"
+              className={`deck-card ${deck.id === FOCUS_DECK_ID ? 'focus-deck' : ''}`}
               type="button"
               onClick={() => onOpenDeck(deck.id)}
             >
               <div className="deck-meta">
                 <span className="chip accent">{deck.day}</span>
+                {deck.id === FOCUS_DECK_ID ? <span className="chip accent">Recommended focus</span> : null}
                 {dateLabel ? <span className="chip date-chip">{dateLabel}</span> : null}
                 <span className="chip">{deck.cards.length} cards</span>
                 <span className="chip">{mastery}% mastery</span>

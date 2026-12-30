@@ -5068,6 +5068,1358 @@
           "topic": "Tools (chapters 4–5 emphasis)"
         }
       ]
+    },
+    {
+      "id": "focus-what-to-really-study",
+      "day": "Focus",
+      "deck_title": "Focus: What to Really Study",
+      "modules": "Highest-yield cards by official exam weight: Module 3 (17%), Module 2 (15%), Module 5 (15%), Module 4 (13%), Module 1 kept light (12%), then Modules 7, 6, 8 and 9. Five-option exam style.",
+      "cards": [
+        {
+          "question": "Which statements about data-quality dimensions are correct?\n1. Representativeness asks whether the data matches the real-world population the model will see.\n2. Consistency asks whether the same pattern is given the same label.\n3. Uniqueness asks whether every variation of a label is covered.",
+          "answer": "1 and 2",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "1 only",
+            "2 only",
+            "1 and 2",
+            "2 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "Representativeness is about matching the real-world population. Consistency is about the same pattern getting the same label. Covering every variation of a label is comprehensiveness, not uniqueness. Uniqueness asks whether the data contains many duplicates."
+        },
+        {
+          "question": "A deployed outdoor-action model was trained on people in summer clothing. In winter, people wear winter clothing, so the inputs no longer match the training distribution. This is called:",
+          "answer": "Data drift, because the received inputs left the training and validation distribution",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "Concept drift, because the same input no longer maps to the same output",
+            "Data drift, because the received inputs left the training and validation distribution",
+            "Model drift, because latency, throughput or error rates changed",
+            "Exclusion bias, because winter features were dropped in cleaning",
+            "Sampling bias, because winter examples were never collected"
+          ],
+          "explanation": "Data drift means deployment inputs that do not belong to the training and validation distribution; summer-to-winter clothing is the example. Concept drift is when the same input no longer maps to the same output. Model drift is about operational metrics such as latency, throughput and error rates."
+        },
+        {
+          "question": "When the same input no longer maps to the same output from the training data, the degradation is:",
+          "answer": "Concept drift",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "Data drift",
+            "Concept drift",
+            "Model drift",
+            "Representativeness failure only",
+            "Uniqueness failure only"
+          ],
+          "explanation": "Concept drift is a change in how inputs relate to the target: the same input does not map to the same output anymore. Data drift is a change in the input distribution. Model drift is degradation in operational metrics such as latency, throughput and error rates."
+        },
+        {
+          "question": "Match each model family to the data or job it is suited to.\n1. Multilayer Perceptron (MLP) — tabular data\n2. Convolutional Neural Network (CNN) — images\n3. Autoencoder — anomaly detection, compression, denoising and feature representation\n4. Gated Recurrent Unit (GRU), Long Short-Term Memory (LSTM) and transformers — sequences",
+          "answer": "1, 2, 3 and 4",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "1 and 2 only",
+            "3 and 4 only",
+            "1, 2 and 3 only",
+            "2, 3 and 4 only",
+            "1, 2, 3 and 4"
+          ],
+          "explanation": "MLP fits tabular data, CNN fits images, autoencoders fit anomaly detection, compression, denoising and feature representation, and GRU, LSTM and transformers fit sequences."
+        },
+        {
+          "question": "A Rectified Linear Unit (ReLU) network has neurons that stay inactive because their inputs are consistently negative. This is the dying ReLU problem. Which fix uses a small slope for negative inputs, and which fix learns that slope?",
+          "answer": "Leaky ReLU uses a small fixed slope; Parametric ReLU (PReLU) learns the slope",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "Leaky ReLU uses a small fixed slope; Parametric ReLU (PReLU) learns the slope",
+            "PReLU uses a small fixed slope; Leaky ReLU learns the slope",
+            "Sigmoid uses a small fixed slope; tanh learns the slope",
+            "Softmax uses a small fixed slope; ReLU6 learns the slope",
+            "Batch normalization uses a small fixed slope; dropout learns the slope"
+          ],
+          "explanation": "Leaky ReLU is a ReLU variant that allows a small slope for negative inputs and addresses dying ReLU. PReLU learns that negative slope. Sigmoid and tanh squash values into narrow ranges and are not the dying-ReLU fix."
+        },
+        {
+          "question": "Rectified Linear Unit (ReLU) is often the safer default activation. Why are activations that squash values into small ranges a problem?",
+          "answer": "They are a key cause of vanishing gradients",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "They make the network linear, so extra hidden layers add nothing",
+            "They are a key cause of vanishing gradients",
+            "They force every output to be a class probability",
+            "They remove the need for backpropagation",
+            "They make dropout impossible"
+          ],
+          "explanation": "Activations that squish values into small ranges, such as sigmoid, are a key cause of vanishing gradients, so ReLU is the safer default. A missing non-linear activation is what would make the network linear."
+        },
+        {
+          "question": "Which optimizer combines Momentum and Root Mean Square Propagation (RMSProp), and is often recommended as a starting point?",
+          "answer": "Adaptive Moment Estimation (Adam)",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "Stochastic Gradient Descent (SGD)",
+            "Momentum only",
+            "RMSProp only",
+            "Adaptive Moment Estimation (Adam)",
+            "Batch normalization"
+          ],
+          "explanation": "Adam combines Momentum and RMSProp: it keeps adaptive learning rates per parameter and a momentum term. Adam is often recommended as a starting point, then the fit should be checked by experiment."
+        },
+        {
+          "question": "Which statements about regularization are correct?\n1. Dropout randomly zeroes node outputs during training.\n2. Stochastic depth randomly skips layers through skip connections.\n3. Batch normalization standardizes activations.",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "Dropout, stochastic depth and batch normalization are regularization methods. Batch normalization standardizes data during training and inference and smooths the loss landscape."
+        },
+        {
+          "question": "How do Residual Network (ResNet) skip connections differ from DenseNet skip connections?",
+          "answer": "ResNet adds earlier outputs by summation; DenseNet concatenates feature maps",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "ResNet concatenates feature maps; DenseNet adds them by summation",
+            "ResNet adds earlier outputs by summation; DenseNet concatenates feature maps",
+            "Both only concatenate, and neither uses skip connections",
+            "ResNet uses depthwise separable convolution; DenseNet uses fire modules",
+            "ResNet is an edge model; DenseNet is a recurrent model"
+          ],
+          "explanation": "ResNet residual connections add earlier outputs to later layers. DenseNet uses skip connections too, but concatenates feature maps instead of summing them. Dense blocks give each layer access to all earlier outputs in the block."
+        },
+        {
+          "question": "EfficientNet is known for which scaling method?",
+          "answer": "Compound scaling of depth, width and resolution",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "Compound scaling of depth, width and resolution",
+            "Only increasing depth, as in a plain Residual Network (ResNet)",
+            "Channel shuffle after grouped convolution",
+            "Fire modules that squeeze then expand",
+            "Micro-factorized convolutions for very low floating-point operations"
+          ],
+          "explanation": "EfficientNet uses compound scaling of depth, width and resolution, with MBConv inverted-residual blocks. Channel shuffle is ShuffleNet, fire modules are SqueezeNet, and micro-factorized convolutions are MicroNet."
+        },
+        {
+          "question": "MobileNet relies heavily on which building block?",
+          "answer": "A depthwise separable convolution: depthwise convolution plus pointwise convolution",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "A depthwise separable convolution: depthwise convolution plus pointwise convolution",
+            "A residual summation skip, as in Residual Network (ResNet)",
+            "A fire module, as in SqueezeNet",
+            "A peephole connection, as in a peephole Long Short-Term Memory (LSTM)",
+            "A reset gate, as in a Gated Recurrent Unit (GRU)"
+          ],
+          "explanation": "The depthwise separable convolutional layer is used extensively in MobileNet. Depthwise convolution works per channel; pointwise convolution combines information between channels."
+        },
+        {
+          "question": "Which statements about edge Convolutional Neural Networks (CNNs) are correct?\n1. SqueezeNet uses fire modules.\n2. ShuffleNet uses grouped convolutions and channel shuffle.\n3. MicroNet uses micro-factorized convolutions and is state of the art at very low floating-point operations.",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "SqueezeNet uses fire modules, ShuffleNet uses grouped convolutions and channel shuffle, and MicroNet (2021) uses micro-factorized convolutions as state of the art for very low FLOPs."
+        },
+        {
+          "question": "Which statement correctly separates Long Short-Term Memory (LSTM) from Gated Recurrent Unit (GRU)?",
+          "answer": "LSTM has forget, learn/input, remember and use/output mechanisms; GRU has reset and update gates and fewer parameters",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "LSTM has forget, learn/input, remember and use/output mechanisms; GRU has reset and update gates and fewer parameters",
+            "GRU has forget, input and output gates; LSTM has only a reset gate",
+            "Both have four sets of weights and biases, so they have the same parameter count",
+            "LSTM is only for images; GRU is only for tabular data",
+            "GRU uses peephole connections; LSTM cannot use gates"
+          ],
+          "explanation": "LSTM has forget, learn, remember and information-using mechanisms, and GRU has reset and update gates. A GRU cell has fewer parameters: three sets of weights and biases instead of four. The GRU reset gate is not the same as the LSTM forget gate."
+        },
+        {
+          "question": "A bidirectional Recurrent Neural Network (RNN) does what?",
+          "answer": "Runs a forward pass and a backward pass, then concatenates the hidden states",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "Runs a forward pass and a backward pass, then concatenates the hidden states",
+            "Adds the cell state directly into the gates, as in a peephole Long Short-Term Memory (LSTM)",
+            "Skips layers at random during training, as in stochastic depth",
+            "Replaces recurrence with self-attention and positional encoding",
+            "Uses only a reset gate and an update gate"
+          ],
+          "explanation": "A bidirectional RNN makes a forward pass and a backward pass and concatenates the hidden states. A bidirectional Gated Recurrent Unit (GRU) is one example."
+        },
+        {
+          "question": "What do peephole connections add to a Long Short-Term Memory (LSTM)?",
+          "answer": "Extra connections from the cell state to the gates",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "Extra connections from the cell state to the gates",
+            "A backward pass whose hidden state is concatenated with the forward pass",
+            "Depthwise separable convolutions for edge devices",
+            "A learned negative slope for Rectified Linear Unit (ReLU)",
+            "Masked self-attention so future tokens stay hidden"
+          ],
+          "explanation": "Peepholes, introduced in 2000, let the cell state connect to the gates. A pitfall is that the cell state can grow unbounded and saturate the gates, which a later working-memory LSTM addresses."
+        },
+        {
+          "question": "Byte Pair Encoding (BPE) is which kind of text tokenization?",
+          "answer": "A sub-word splitting algorithm",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "A sub-word splitting algorithm",
+            "A dictionary lemmatizer that returns a real base form",
+            "A stemmer that only chops suffixes",
+            "A stop-word list",
+            "A named-entity tagger"
+          ],
+          "explanation": "Byte Pair Encoding (BPE) is a sub-word text-splitting algorithm. Lemmatization and stemming are separate preprocessing steps."
+        },
+        {
+          "question": "When is image augmentation by rotation or flip a bad idea?",
+          "answer": "When orientation defines the label",
+          "priority": "high",
+          "topic": "Advanced deep learning (17%)",
+          "options": [
+            "When orientation defines the label",
+            "When the model is a Multilayer Perceptron (MLP) on tabular data",
+            "When Byte Pair Encoding (BPE) is used",
+            "When the optimizer is Adaptive Moment Estimation (Adam)",
+            "When the dataset already has unique rows"
+          ],
+          "explanation": "Do not rotate or flip if orientation defines the label, and do not change color if color defines the label. Augmentation should not destroy the signal the label depends on."
+        },
+        {
+          "question": "During cleaning, features are dropped for low variance even though they carried important signal. This is called:",
+          "answer": "Exclusion bias",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Sampling bias",
+            "Exclusion bias",
+            "Measurement or labeling bias",
+            "Data collection bias",
+            "Algorithmic bias only"
+          ],
+          "explanation": "Exclusion bias happens when features are removed during cleaning or wrangling, for example for low variance, and those features carried important signal. Sampling bias is about the sampling process favoring some groups. Labeling bias is inconsistent or inaccurate labels."
+        },
+        {
+          "question": "Which statements about data-bias types are correct?\n1. Data collection bias: collected data under-represents some groups.\n2. Sampling bias: the sampling process favors some groups and is not easily fixed just by adding samples.\n3. Measurement or labeling bias: labels or measurements are recorded inconsistently or inaccurately.",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "Data bias types include data collection bias, sampling bias, exclusion bias, and measurement or labeling bias. Algorithmic bias is a separate source: systematic error from the algorithm or training process even when the data is not biased."
+        },
+        {
+          "question": "An attack changes predicted labels after the model has already produced them, so the user sees the wrong result, while training and the prediction step itself are left alone. This is called:",
+          "answer": "An output integrity attack",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Data poisoning",
+            "An adversarial attack on the input",
+            "An output integrity attack",
+            "A data reconstruction privacy attack",
+            "Federated machine learning"
+          ],
+          "explanation": "Output integrity attacks sit between the model output and what the user sees. They do not have to change training, testing or the prediction itself. Data poisoning alters training data. Adversarial attacks use small input perturbations."
+        },
+        {
+          "question": "Match each threat to its description.\n1. Data poisoning — training data values are altered so predictions change\n2. Adversarial attack — small perturbations such as noise or rotation fool the model\n3. Data privacy attack — examples include data reconstruction, identity recognition and individual tracing",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3",
+            "3 only"
+          ],
+          "explanation": "Data poisoning, adversarial attacks and data privacy attacks are separate threats. Privacy attacks include data reconstruction, identity recognition and individual tracing."
+        },
+        {
+          "question": "Which privacy technique lets a model predict on encrypted data without decrypting it?",
+          "answer": "Homomorphic encryption",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Anonymization",
+            "Pseudonymization",
+            "Homomorphic encryption",
+            "Federated machine learning",
+            "Differential privacy"
+          ],
+          "explanation": "Homomorphic encryption removes the need to decrypt data at prediction time. Anonymization removes identifying information. Pseudonymization replaces identifiers with substitutes. Federated machine learning keeps data on devices. Differential privacy aims to make adding or removing one person leave the outcome unchanged, for example by adding noise."
+        },
+        {
+          "question": "How do anonymization and pseudonymization differ?",
+          "answer": "Anonymization removes identifying information; pseudonymization replaces personally identifiable data with synthetic substitutes",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Anonymization removes identifying information; pseudonymization replaces personally identifiable data with synthetic substitutes",
+            "Anonymization replaces identifiers; pseudonymization deletes the whole row",
+            "Both train the model on the device where the data lives",
+            "Both add noise so one person cannot change the model outcome",
+            "Anonymization encrypts data for prediction; pseudonymization decrypts it"
+          ],
+          "explanation": "Anonymization removes identifying information, while pseudonymization replaces personally identifiable data with synthetic substitutes instead of removing it."
+        },
+        {
+          "question": "Federated machine learning is built on which idea?",
+          "answer": "Decentralizing learning so user data can stay on individual devices or local databases",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Decentralizing learning so user data can stay on individual devices or local databases",
+            "Predicting on encrypted data without decrypting it",
+            "Adding random noise so one person does not change the outcome",
+            "Removing health-card numbers from a table",
+            "Replacing names with synthetic substitutes"
+          ],
+          "explanation": "Federated machine learning decentralizes learning, data analysis and inference so user data can stay on devices or local databases. It is not the right tool when you already have an internal database and only need to secure it."
+        },
+        {
+          "question": "Which Machine Learning Operations (MLOps) architecture components are used to run models in production?",
+          "answer": "Code repository, feature repository, container repository, model registry and pipeline repository",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Code repository, feature repository, container repository, model registry and pipeline repository",
+            "Only a Jupyter notebook and a CSV file",
+            "Only TensorFlow Serving and Nginx",
+            "Only a data lake and a dashboard",
+            "Only Robot Operating System 2 (ROS 2) and a Jetson Nano"
+          ],
+          "explanation": "MLOps architecture components include the code repository, feature repository or feature store, container repository, model registry and pipeline repository. The model registry stores inventory and metadata such as algorithm, hyperparameters, metrics and lifecycle status."
+        },
+        {
+          "question": "Which pairing of Machine Learning Operations (MLOps) tools is correct?",
+          "answer": "Experiment tracking: MLflow, Weights & Biases, Neptune. Monitoring: Prometheus, Grafana, Evidently AI",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Experiment tracking: MLflow, Weights & Biases, Neptune. Monitoring: Prometheus, Grafana, Evidently AI",
+            "Experiment tracking: Prometheus, Grafana. Monitoring: MLflow, Neptune",
+            "Experiment tracking: Docker, Kubernetes. Monitoring: Pandas, NumPy",
+            "Experiment tracking: Airflow only. Monitoring: ROS 2 only",
+            "Experiment tracking: Feast only. Monitoring: DVC only"
+          ],
+          "explanation": "MLflow, Weights & Biases and Neptune are used for experiment tracking, and Prometheus, Grafana and Evidently AI for monitoring. Data tools include DVC, Delta Lake and Feast. Workflow tools include Airflow, Kubeflow and Argo."
+        },
+        {
+          "question": "A robot must measure, compare with the desired result, compute the error and correct, many times per second. A system that cannot miss a deadline, and needs hardware assistance, is called:",
+          "answer": "Hard real-time",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Soft real-time",
+            "Hard real-time",
+            "A subsumption mission layer",
+            "An OODA marketing loop",
+            "Shadow deployment"
+          ],
+          "explanation": "Hard real-time needs hardware assistance because a missed deadline is not acceptable. Soft real-time tolerates occasional misses. A sample robot can use a soft real-time, frame-based control loop."
+        },
+        {
+          "question": "The OODA loop is a decision model for robot Artificial Intelligence (AI). What does OODA stand for?",
+          "answer": "Observe, Orient, Decide, Act",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Observe, Orient, Decide, Act",
+            "Optimize, Overfit, Deploy, Audit",
+            "Output, Offset, Detect, Align",
+            "Open, Operate, Debug, Archive",
+            "Encode, Attend, Decode, Answer"
+          ],
+          "explanation": "OODA is Observe, Orient, Decide, Act, from US Air Force Colonel John Boyd. It is a basic decision-making model for robot AI."
+        },
+        {
+          "question": "In a subsumption architecture, which layer has the highest priority?",
+          "answer": "The lowest layer, which can interrupt or override higher layers",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "The top mission layer",
+            "The middle task layer",
+            "The lowest layer, which can interrupt or override higher layers",
+            "Whichever layer ran most recently",
+            "The human operator, always"
+          ],
+          "explanation": "In subsumption rules, each layer talks only to its neighbors, and the lower layer has the highest priority. Obstacle avoidance at the bottom can override driving and the mission. That priority inversion is why the architecture is called subsumption."
+        },
+        {
+          "question": "What is Robot Operating System 2 (ROS 2)?",
+          "answer": "A backbone of communications, interface standards and utilities, not a true operating system",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "A true operating system that replaces Linux",
+            "A backbone of communications, interface standards and utilities, not a true operating system",
+            "A Convolutional Neural Network (CNN) for edge devices",
+            "A Generative Adversarial Network (GAN) trainer",
+            "A vector database for Retrieval-Augmented Generation (RAG)"
+          ],
+          "explanation": "ROS 2 is not a true operating system like Linux or Windows. It is a backbone of communications, interface standards and utilities, and it uses publish/subscribe to move data between producers and consumers."
+        },
+        {
+          "question": "A robot has a physical form and shows which property?",
+          "answer": "Autonomy: making decisions for itself from observations of its environment",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "Autonomy: making decisions for itself from observations of its environment",
+            "Only remote control, with no sensing",
+            "Only offline batch scoring",
+            "Only a data warehouse",
+            "Only prompt engineering"
+          ],
+          "explanation": "A robot has a physical form and shows autonomy: making decisions for itself based on observing its environment."
+        },
+        {
+          "question": "Which statements about robot control are correct?\n1. A control loop reads sensors and the motor controller, checks commands, updates state and sends instructions to motors or effectors.\n2. Proportional-Integral-Derivative (PID) controllers are named among the control techniques.\n3. Inverse kinematics is used for arm grasping.",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "Debugging, MLOps and robotics (15%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "A control loop reads sensors and sends motor commands. PID controllers are a named control technique, and inverse kinematics is used for arm grasping. Artificial Intelligence (AI) for the robot includes Natural Language Processing (NLP) for commands, computer vision for objects, and motion planning."
+        },
+        {
+          "question": "Which pairing of activations and losses to tasks is correct?",
+          "answer": "Softmax for multi-class probabilities; categorical cross-entropy for multi-class; binary cross-entropy for binary outputs",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "Softmax for multi-class probabilities; categorical cross-entropy for multi-class; binary cross-entropy for binary outputs",
+            "Softmax for regression; Mean Squared Error (MSE) for multi-class labels",
+            "Rectified Linear Unit (ReLU) as the multi-class output; Mean Absolute Error (MAE) for class probabilities",
+            "Sigmoid for multi-class probabilities that must sum to 1",
+            "Tanh as the only valid output for binary classification"
+          ],
+          "explanation": "Mean Squared Error (MSE) and Mean Absolute Error (MAE) fit continuous outputs, binary cross-entropy fits binary outputs, and categorical cross-entropy fits multi-class. Softmax turns scores into class probabilities. Tanh ranges from −1 to 1; ReLU is max(0, x)."
+        },
+        {
+          "question": "Learning rates such as 0.01, 0.1 and 1 behave differently. What happens if the learning rate is too large?",
+          "answer": "Training can overshoot and diverge",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "The model always converges faster and more accurately",
+            "Training can overshoot and diverge",
+            "The network becomes a linear model",
+            "Dropout is turned off automatically",
+            "The loss becomes Mean Absolute Error (MAE)"
+          ],
+          "explanation": "A learning rate that is too small makes convergence slow. A learning rate that is too large can overshoot and diverge."
+        },
+        {
+          "question": "Why are PyTorch tensors preferred over NumPy arrays for deep learning?",
+          "answer": "Tensors add Graphics Processing Unit (GPU) support and automatic differentiation",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "Tensors add Graphics Processing Unit (GPU) support and automatic differentiation",
+            "NumPy already tracks gradients, and tensors cannot run on a GPU",
+            "Tensors remove the need for a Dataset or DataLoader",
+            "NumPy is required to save a state_dict",
+            "Tensors cannot be reshaped"
+          ],
+          "explanation": "GPU support and automatic differentiation are advantages of PyTorch tensors over NumPy ndarrays. Autograd records operations and computes gradients. Dataset and DataLoader feed batches."
+        },
+        {
+          "question": "In a Convolutional Neural Network (CNN), what do stride and padding do?",
+          "answer": "Stride is the filter step size; padding adds border pixels to preserve size and edges",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "Stride is the filter step size; padding adds border pixels to preserve size and edges",
+            "Stride adds border pixels; padding is the filter step size",
+            "Both only change the learning rate",
+            "Stride is used only in Recurrent Neural Networks (RNNs)",
+            "Padding replaces pooling"
+          ],
+          "explanation": "Stride is how far the filter moves. Padding adds border pixels so size and edge information can be preserved. Pooling then downsamples the feature maps. Convolution plus pooling also gives some translation robustness."
+        },
+        {
+          "question": "What does the 16 in Visual Geometry Group 16 (VGG16) stand for?",
+          "answer": "16 layers",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "16 classes on ImageNet",
+            "16 layers",
+            "16×16 kernels only",
+            "16 Graphics Processing Units (GPUs)",
+            "The 2016 ImageNet year"
+          ],
+          "explanation": "VGG stands for Visual Geometry Group at the University of Oxford. 16 is the number of layers. The pretrained model is used in transfer-learning examples."
+        },
+        {
+          "question": "In transfer learning with a pretrained Convolutional Neural Network (CNN), a typical step is:",
+          "answer": "Freeze pretrained layers and replace or train the final layers",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "Freeze pretrained layers and replace or train the final layers",
+            "Train every layer from random weights and ignore ImageNet",
+            "Delete the convolutional filters and keep only a bag of words",
+            "Use SelectiveSearch as the classifier",
+            "Replace residual blocks with stop-word removal"
+          ],
+          "explanation": "Transfer learning reuses what a model learned on a generic dataset such as ImageNet. A typical step freezes pretrained layers and trains the final layers for the new task. Residual Network 18 (ResNet18) is one of the architectures used."
+        },
+        {
+          "question": "Facial keypoint detection is treated as which kind of problem?",
+          "answer": "Multi-regression: predict many coordinate values",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "Multi-regression: predict many coordinate values",
+            "Binary classification of one keypoint",
+            "Unsupervised topic modeling",
+            "A Generative Adversarial Network (GAN) equilibrium test",
+            "Stop-word removal"
+          ],
+          "explanation": "Facial keypoint detection predicts many coordinate values, so it is multi-regression. Keypoints are normalized to 0–1 and a sigmoid output is used. Age estimation plus gender classification is multi-task learning."
+        },
+        {
+          "question": "Intersection over Union (IoU) measures:",
+          "answer": "The overlap of the predicted and actual boxes divided by their union",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "The overlap of the predicted and actual boxes divided by their union",
+            "The learning rate divided by batch size",
+            "Precision averaged only at IoU 1.0",
+            "The number of region proposals before SelectiveSearch",
+            "The generator loss in a Generative Adversarial Network (GAN)"
+          ],
+          "explanation": "IoU is the overlap of predicted and ground-truth boxes divided by their union. Non-Maximum Suppression (NMS) then keeps the highest-probability box among heavy overlaps. Mean Average Precision (mAP) averages precision across IoU thresholds and classes."
+        },
+        {
+          "question": "When several predicted boxes overlap heavily, the step that keeps the highest-probability box and discards the others is:",
+          "answer": "Non-Maximum Suppression (NMS)",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "SelectiveSearch",
+            "Non-Maximum Suppression (NMS)",
+            "Region of Interest (RoI) pooling",
+            "Transfer learning",
+            "Mode collapse"
+          ],
+          "explanation": "Non-Maximum Suppression (NMS) keeps the highest-probability box and suppresses heavily overlapping boxes. SelectiveSearch generates region proposals by grouping regions from pixel intensities."
+        },
+        {
+          "question": "What is the big difference between Region-based Convolutional Neural Network (R-CNN) and Fast R-CNN?",
+          "answer": "R-CNN passes each resized crop through the pretrained model; Fast R-CNN passes the whole image once and crops the feature map",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "R-CNN passes each resized crop through the pretrained model; Fast R-CNN passes the whole image once and crops the feature map",
+            "Fast R-CNN never uses region proposals",
+            "R-CNN uses Region of Interest (RoI) pooling; Fast R-CNN warps every crop",
+            "R-CNN is one-stage; Fast R-CNN has no Convolutional Neural Network (CNN)",
+            "They differ only in the optimizer"
+          ],
+          "explanation": "R-CNN is slow because each crop is processed separately. Fast R-CNN extracts feature maps from the whole image, takes the feature-map region for each proposal, and uses RoI pooling so those regions share a shape."
+        },
+        {
+          "question": "In a Generative Adversarial Network (GAN), equilibrium is reached when:",
+          "answer": "The discriminator cannot tell them apart, with probability 0.5",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "The discriminator can always tell real data from synthetic data",
+            "The discriminator cannot tell them apart, with probability 0.5",
+            "The generator stops using latent noise",
+            "Mode collapse produces one perfect sample",
+            "The Wasserstein distance is unused and training is unstable"
+          ],
+          "explanation": "The generator maps latent noise to synthetic data. The discriminator judges real versus synthetic. Equilibrium is when the discriminator cannot tell them apart, probability 0.5."
+        },
+        {
+          "question": "Mode collapse is:",
+          "answer": "A problem unique to Generative Adversarial Networks (GANs), where the generator produces a narrow variety of samples",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "A problem unique to Generative Adversarial Networks (GANs), where the generator produces a narrow variety of samples",
+            "The same as vanishing gradients in every neural network",
+            "A tokenizer that splits sub-words",
+            "A pooling layer in a Convolutional Neural Network (CNN)",
+            "The equilibrium point of a GAN"
+          ],
+          "explanation": "Vanishing gradients affect deep networks in general. Mode collapse is particularly unique to GAN training: the generator produces a narrow variety of samples and output diversity collapses."
+        },
+        {
+          "question": "Match each Generative Adversarial Network (GAN) variant to its use.\n1. Conditional GAN (cGAN) — conditions or labels, including photo-to-painting translation\n2. Deep Convolutional GAN (DCGAN) — convolutional layers for better image quality\n3. CycleGAN — unpaired translation, such as summer to winter without paired examples\n4. Wasserstein GAN (WGAN) — Wasserstein distance for more stable training",
+          "answer": "1, 2, 3 and 4",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "1 and 2 only",
+            "3 and 4 only",
+            "1, 2 and 3 only",
+            "2, 3 and 4 only",
+            "1, 2, 3 and 4"
+          ],
+          "explanation": "cGAN uses conditions, DCGAN uses convolutional layers, CycleGAN does unpaired image-to-image translation, and WGAN uses the Wasserstein distance for more stable training. StyleGAN is noted for highly realistic faces."
+        },
+        {
+          "question": "Which Generative Adversarial Network (GAN) variant transforms a summer scene into a winter scene without paired summer-winter examples?",
+          "answer": "CycleGAN",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "Conditional GAN (cGAN)",
+            "Deep Convolutional GAN (DCGAN)",
+            "CycleGAN",
+            "Wasserstein GAN (WGAN)",
+            "StyleGAN"
+          ],
+          "explanation": "CycleGAN does unpaired image-to-image translation. The example is summer to winter without paired examples, and it is used to simulate weather for autonomous-vehicle testing."
+        },
+        {
+          "question": "SelectiveSearch is used to:",
+          "answer": "Generate region proposals by grouping regions based on pixel intensities",
+          "priority": "high",
+          "topic": "Computer vision and GANs (15%)",
+          "options": [
+            "Generate region proposals by grouping regions based on pixel intensities",
+            "Compute Intersection over Union (IoU)",
+            "Suppress overlapping boxes",
+            "Train the discriminator of a Generative Adversarial Network (GAN)",
+            "Tokenize text with Byte Pair Encoding (BPE)"
+          ],
+          "explanation": "Region proposals are regions likely to contain objects. SelectiveSearch groups regions based on pixel intensities to produce those proposals, which R-CNN and Fast R-CNN then use."
+        },
+        {
+          "question": "Which process returns a dictionary base form, such as mice → mouse, and which may leave a stem that is not a real word?",
+          "answer": "Lemmatization returns the lemma; stemming chops to a stem that may not be a real word",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "Lemmatization returns the lemma; stemming chops to a stem that may not be a real word",
+            "Stemming returns the lemma; lemmatization chops suffixes",
+            "Both always return a dictionary word",
+            "Stop-word removal returns the lemma",
+            "Named Entity Recognition (NER) returns the stem"
+          ],
+          "explanation": "Lemmatization reduces a word to its dictionary base form. Stemming chops suffixes and may produce a stem that is not a real word."
+        },
+        {
+          "question": "How do Named Entity Recognition (NER) and Part-of-Speech (POS) tagging differ?",
+          "answer": "NER finds and categorizes entities such as person, organization and location; POS tagging assigns labels such as noun, verb and adjective",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "NER finds and categorizes entities such as person, organization and location; POS tagging assigns labels such as noun, verb and adjective",
+            "NER assigns noun and verb labels; POS tagging finds person names",
+            "Both only remove stop words",
+            "NER is stemming; POS tagging is lemmatization",
+            "Both are unsupervised topic models"
+          ],
+          "explanation": "NER detects and categorizes named entities. POS tagging assigns grammatical labels. POS approaches include rule-based, statistical and deep-learning methods."
+        },
+        {
+          "question": "Which text representation ignores word order, and which keeps short sequences of consecutive words?",
+          "answer": "Bag of words / one-hot ignores order; n-grams keep consecutive-word order",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "Bag of words / one-hot ignores order; n-grams keep consecutive-word order",
+            "N-grams ignore order; bag of words keeps order",
+            "Term Frequency–Inverse Document Frequency (TF-IDF) is only a stemmer",
+            "Word2Vec is a stop-word list",
+            "One-hot encoding always captures sentence order"
+          ],
+          "explanation": "One-hot / bag of words marks presence and ignores order, and it is high-dimensional. N-grams are sequences of n consecutive words, so they capture some order. TF-IDF weights a term by frequency in the document and rarity in the collection."
+        },
+        {
+          "question": "In Word2Vec, what do Continuous Bag of Words (CBOW) and skip-gram do?",
+          "answer": "CBOW predicts the target word from context and is faster; skip-gram predicts context from the target and works well on larger data and rare words",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "CBOW predicts the target word from context and is faster; skip-gram predicts context from the target and works well on larger data and rare words",
+            "CBOW predicts context from the target; skip-gram predicts the target from context",
+            "Both ignore context and only count raw term frequency",
+            "CBOW is a topic model; skip-gram is a stemmer",
+            "Skip-gram is faster and preferred for the smallest datasets"
+          ],
+          "explanation": "CBOW predicts the target word given surrounding words and is faster to train. Skip-gram predicts surrounding context from the target word, is slower, and works well with larger datasets and rare words."
+        },
+        {
+          "question": "Least Absolute Shrinkage and Selection Operator (LASSO) and ridge regression are embedded feature-selection methods. Which statement is correct?",
+          "answer": "LASSO (L1) can shrink coefficients to zero; ridge (L2) shrinks coefficients but does not zero them",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "LASSO (L1) can shrink coefficients to zero; ridge (L2) shrinks coefficients but does not zero them",
+            "Ridge zeros coefficients; LASSO never zeros them",
+            "Both are filter methods that ignore the model",
+            "Both are wrapper methods like recursive feature elimination",
+            "LASSO is t-SNE; ridge is Principal Component Analysis (PCA)"
+          ],
+          "explanation": "LASSO can drive coefficients to zero and so select features. It may keep only one feature from a correlated group. Ridge shrinks coefficients without setting them to zero. If ridge alpha is 0, the fit is ordinary least squares."
+        },
+        {
+          "question": "Match each feature-selection family.\n1. Filter — chi-squared, mutual information, correlation\n2. Wrapper — recursive feature elimination\n3. Embedded — Least Absolute Shrinkage and Selection Operator (LASSO) and ridge",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "Filter methods include chi-squared, which is good for categorical features. Wrapper methods include recursive feature elimination. Embedded methods include LASSO and ridge."
+        },
+        {
+          "question": "t-distributed Stochastic Neighbor Embedding (t-SNE) is used mainly to:",
+          "answer": "Visualize high-dimensional data in a low-dimensional space while preserving local structure",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "Visualize high-dimensional data in a low-dimensional space while preserving local structure",
+            "Train a Generative Adversarial Network (GAN)",
+            "Replace Term Frequency–Inverse Document Frequency (TF-IDF)",
+            "Compute Intersection over Union (IoU)",
+            "Serve a PyTorch model"
+          ],
+          "explanation": "t-SNE reduces dimensionality for visualization. It tries to preserve pairwise similarities and local structure rather than raw distances. Principal Component Analysis (PCA) and Linear Discriminant Analysis (LDA) are also dimensionality-reduction techniques."
+        },
+        {
+          "question": "How do Synthetic Minority Over-sampling Technique (SMOTE) and NearMiss handle imbalanced data?",
+          "answer": "SMOTE creates synthetic minority samples by interpolating neighbors; NearMiss undersamples the majority class using distance to minority samples",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "SMOTE creates synthetic minority samples by interpolating neighbors; NearMiss undersamples the majority class using distance to minority samples",
+            "SMOTE undersamples the majority; NearMiss interpolates minority samples",
+            "Both only change the learning rate",
+            "SMOTE is a stemmer; NearMiss is a tokenizer",
+            "Both are topic models"
+          ],
+          "explanation": "SMOTE interpolates between existing minority samples and can create noisy samples. NearMiss undersamples the majority class by distance to the minority class and has three variants."
+        },
+        {
+          "question": "Which statement about precision, recall and F1 is correct?",
+          "answer": "Precision is, of predicted positives, how many are correct; recall is, of actual positives, how many were found; F1 is their harmonic mean",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "Precision is, of predicted positives, how many are correct; recall is, of actual positives, how many were found; F1 is their harmonic mean",
+            "Precision is, of actual positives, how many were found; recall is, of predicted positives, how many are correct",
+            "F1 is the arithmetic mean of accuracy and loss",
+            "Recall is used only for regression",
+            "Precision ignores false positives"
+          ],
+          "explanation": "Precision is also called positive predictive value. Recall is sensitivity or true positive rate, and it is used when false negatives are costly. F1 is the harmonic mean of precision and recall and is useful with imbalance."
+        },
+        {
+          "question": "What does F1 macro do?",
+          "answer": "Computes F1 for each class and averages those scores, treating classes equally",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "Computes F1 for each class and averages those scores, treating classes equally",
+            "Pools global counts first, so large classes dominate",
+            "Uses only the majority class",
+            "Replaces precision and recall with accuracy",
+            "Applies only to regression"
+          ],
+          "explanation": "F1 macro computes F1 per class and averages, so each class counts equally. F1 micro uses global counts. Macro can look optimistic when classes are highly imbalanced."
+        },
+        {
+          "question": "Latent Dirichlet Allocation (LDA) is:",
+          "answer": "Unsupervised topic modeling: documents as mixtures of topics, topics as distributions over words",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "Unsupervised topic modeling: documents as mixtures of topics, topics as distributions over words",
+            "A supervised spam classifier",
+            "A stemming algorithm",
+            "A Generative Adversarial Network (GAN) loss",
+            "A PyTorch DataLoader"
+          ],
+          "explanation": "Topic modeling discovers themes without labels. LDA models documents as mixtures of topics and topics as distributions over words. Do not confuse this LDA with Linear Discriminant Analysis, which is used for dimensionality reduction."
+        },
+        {
+          "question": "Label propagation and co-training belong to which text-classification setting?",
+          "answer": "Semi-supervised learning: few labels plus many unlabeled examples",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "Semi-supervised learning: few labels plus many unlabeled examples",
+            "Fully supervised learning only",
+            "Reinforcement learning with rewards",
+            "Generative Adversarial Network (GAN) training",
+            "Hard real-time robot control"
+          ],
+          "explanation": "Semi-supervised text classification uses a few labels and many unlabeled examples. Label propagation is graph-based. Co-training uses multiple classifiers on different views."
+        },
+        {
+          "question": "What does stop-word removal do?",
+          "answer": "Removes common words such as “the” and “and”, which reduces the vocabulary",
+          "priority": "high",
+          "topic": "Natural language processing (13%)",
+          "options": [
+            "Removes common words such as “the” and “and”, which reduces the vocabulary",
+            "Converts mice to mouse",
+            "Tags each token as a noun or verb",
+            "Creates Word2Vec embeddings",
+            "Computes Term Frequency–Inverse Document Frequency (TF-IDF) automatically"
+          ],
+          "explanation": "Stop words are common words. Removing them reduces vocabulary size. It is one normalization step, alongside lowercasing, punctuation handling, spell checking, lemmatization and stemming."
+        },
+        {
+          "question": "Match each Artificial Intelligence (AI) capability.\n1. Reasoning — solve puzzles and make logic-based deductions\n2. Knowledge representation — process knowledge collected by researchers and experts\n3. Perception — use sensors such as cameras and microphones to interpret the environment",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "AI and ML essentials (12%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "Reasoning is puzzles and logic-based deductions, knowledge representation is processing expert knowledge, and perception is using sensors to acquire input and interpret the environment. Planning, learning, Natural Language Processing (NLP) and motion are also capabilities."
+        },
+        {
+          "question": "A camera-and-microphone robot interprets its surroundings. A planner then sets a goal. Which capabilities are these?",
+          "answer": "Perception, then planning",
+          "priority": "high",
+          "topic": "AI and ML essentials (12%)",
+          "options": [
+            "Perception, then planning",
+            "Reasoning, then motion only",
+            "Knowledge representation, then stemming",
+            "Learning, then bag of words",
+            "Motion, then one-hot encoding"
+          ],
+          "explanation": "Perception uses sensors to interpret the environment. Planning is the ability to set goals and define ways to achieve them. Motion is the ability to move around."
+        },
+        {
+          "question": "Which deployment strategy shows users only the live model, while the new model scores the same requests unseen?",
+          "answer": "Shadow deployment",
+          "priority": "high",
+          "topic": "AI and ML essentials (12%)",
+          "options": [
+            "Shadow deployment",
+            "A/B testing",
+            "Canary deployment",
+            "Hard real-time control",
+            "Curriculum learning"
+          ],
+          "explanation": "In shadow mode the new model handles requests but its results are not shown. A/B testing runs two slightly different models concurrently on live traffic. Canary deployment gives the new model to growing subsets of users."
+        },
+        {
+          "question": "Which ensemble method trains models in sequence and raises the weights of mispredicted samples?",
+          "answer": "Boosting",
+          "priority": "high",
+          "topic": "AI and ML essentials (12%)",
+          "options": [
+            "Bagging",
+            "Boosting",
+            "Stacking",
+            "Voting only, with no reweighting",
+            "Shadow deployment"
+          ],
+          "explanation": "Bagging, bootstrap aggregating, samples with replacement and trains models in parallel. Boosting trains in sequence and increases weights for mispredicted samples. Stacking feeds model outputs into another algorithm."
+        },
+        {
+          "question": "Which statement about overfitting and underfitting is correct?",
+          "answer": "Overfitting fits training noise and fails on new data (high variance); underfitting is too simple to capture the pattern (high bias)",
+          "priority": "high",
+          "topic": "AI and ML essentials (12%)",
+          "options": [
+            "Overfitting fits training noise and fails on new data (high variance); underfitting is too simple to capture the pattern (high bias)",
+            "Overfitting is high bias; underfitting is high variance",
+            "Both mean the model is perfect on unseen data",
+            "Overfitting is cured only by making the model more complex",
+            "Underfitting is cured only by dropout"
+          ],
+          "explanation": "Overfitting is high variance: the model memorizes training data, including noise. Underfitting is high bias: the model is too simple. The bias-variance trade-off says reducing one tends to increase the other. Cross-validation, regularization, feature selection and more data fight overfitting."
+        },
+        {
+          "question": "Why is the Naive Bayes classifier called naïve?",
+          "answer": "It treats every feature as an independent variable",
+          "priority": "high",
+          "topic": "AI and ML essentials (12%)",
+          "options": [
+            "It treats every feature as an independent variable",
+            "It never uses probabilities",
+            "It requires a Graphics Processing Unit (GPU)",
+            "It can be used only for regression",
+            "It always overfits"
+          ],
+          "explanation": "Naive Bayes naively considers every feature as its own independent variable. It is used for classification, including a movie recommender, and can be implemented from scratch or with scikit-learn."
+        },
+        {
+          "question": "To avoid information leakage, feature selection should be done:",
+          "answer": "On the training data only, so test information does not leak into training",
+          "priority": "high",
+          "topic": "AI and ML essentials (12%)",
+          "options": [
+            "On the training data only, so test information does not leak into training",
+            "On the test set, so the selected features match the exam",
+            "After deployment, using live labels only",
+            "By dropping every high-variance feature",
+            "By using the test labels as extra features"
+          ],
+          "explanation": "Feature selection should be done on training data only to avoid information leakage between training and test data. The machine learning process runs from business understanding through collection, selection, exploration, wrangling, modeling preparation, training, testing, deployment and monitoring."
+        },
+        {
+          "question": "Which software-stack pairing is correct?",
+          "answer": "Machine learning and analysis: TensorFlow, scikit-learn and ImageNet. Data structures: Pandas and NumPy",
+          "priority": "high",
+          "topic": "AI and ML essentials (12%)",
+          "options": [
+            "Machine learning and analysis: TensorFlow, scikit-learn and ImageNet. Data structures: Pandas and NumPy",
+            "Machine learning and analysis: Pandas and NumPy. Data structures: TensorFlow only",
+            "Machine learning and analysis: Robot Operating System 2 (ROS 2). Data structures: Airflow",
+            "Machine learning and analysis: Chroma. Data structures: SelectiveSearch",
+            "Machine learning and analysis: StyleGAN. Data structures: ROS 2"
+          ],
+          "explanation": "TensorFlow and Keras are used for deep networks, scikit-learn for less complex networks and data preparation, ImageNet is an image dataset, and Pandas and NumPy are data-structure libraries. scikit-learn is also used for Naive Bayes. The machine learning process includes guarding against leakage."
+        },
+        {
+          "question": "In curriculum learning, how do sequencing and pacing differ?",
+          "answer": "Sequencing is the simple-to-complex order; pacing is how fast difficulty increases",
+          "priority": "high",
+          "topic": "Advanced LLMs (8%)",
+          "options": [
+            "Sequencing is the simple-to-complex order; pacing is how fast difficulty increases",
+            "Sequencing is how fast difficulty increases; pacing is the simple-to-complex order",
+            "Both mean updating every weight, as in full fine-tuning",
+            "Sequencing is catastrophic forgetting; pacing is task interference",
+            "Both are prompt delimiters"
+          ],
+          "explanation": "Curriculum learning trains from easier to more complex examples. Sequencing sets the order. Pacing sets how quickly difficulty rises. Focus areas include concept isolation, attention shifting and progressive refinement."
+        },
+        {
+          "question": "A model learns a new task and loses skill on an earlier task. That loss is called:",
+          "answer": "Catastrophic forgetting in continual learning",
+          "priority": "high",
+          "topic": "Advanced LLMs (8%)",
+          "options": [
+            "Task interference in multitask learning",
+            "Catastrophic forgetting in continual learning",
+            "Mode collapse in a Generative Adversarial Network (GAN)",
+            "Dying Rectified Linear Unit (ReLU)",
+            "Exclusion bias"
+          ],
+          "explanation": "Continual or lifelong learning keeps learning from a stream while retaining earlier knowledge. Catastrophic forgetting is losing old knowledge when learning new tasks. Multitask learning’s main challenge is task interference, where one task hurts another."
+        },
+        {
+          "question": "Match each framework to its maker.",
+          "answer": "Haystack — Deepset; Semantic Kernel — Microsoft; LangChain — orchestration with models, prompts, memory, chains and agents",
+          "priority": "high",
+          "topic": "Advanced LLMs (8%)",
+          "options": [
+            "Haystack — Deepset; Semantic Kernel — Microsoft; LangChain — orchestration with models, prompts, memory, chains and agents",
+            "Haystack — Microsoft; Semantic Kernel — Deepset; LangChain — NVIDIA",
+            "All three are made by OpenAI",
+            "Haystack — Meta; Semantic Kernel — Google; LangChain — Anthropic",
+            "Haystack — Hugging Face; Semantic Kernel — Chroma; LangChain — ROS 2"
+          ],
+          "explanation": "Haystack is a Python framework by Deepset, Semantic Kernel is Microsoft’s open-source SDK, and LangChain’s core components include models, prompts, memory, chains and agents."
+        },
+        {
+          "question": "Which proprietary model is trained with unsupervised learning, Reinforcement Learning from Human Feedback (RLHF) and constitutional AI (CAI)?",
+          "answer": "Claude 2",
+          "priority": "high",
+          "topic": "Advanced LLMs (8%)",
+          "options": [
+            "Generative Pre-trained Transformer 4 (GPT-4)",
+            "Gemini 1.5",
+            "Claude 2",
+            "Large Language Model Meta AI 2 (LLaMA-2)",
+            "Falcon"
+          ],
+          "explanation": "Claude 2 is Anthropic’s model, trained with unsupervised learning, RLHF and constitutional AI. GPT-4 is OpenAI’s multimodal model. Gemini 1.5 is Google’s multimodal model with a very large context window."
+        },
+        {
+          "question": "Mistral-7B is described as:",
+          "answer": "A decoder-only transformer with 7.3 billion parameters, using grouped-query attention and sliding-window attention",
+          "priority": "high",
+          "topic": "Advanced LLMs (8%)",
+          "options": [
+            "A decoder-only transformer with 7.3 billion parameters, using grouped-query attention and sliding-window attention",
+            "An encoder-only model for classification only",
+            "A Generative Adversarial Network (GAN)",
+            "A robot operating system",
+            "A vector database"
+          ],
+          "explanation": "Mistral-7B-v0.1 is a decoder-only transformer with 7.3 billion parameters, known for grouped-query attention (GQA) and sliding-window attention (SWA). It is listed with other open-source models such as LLaMA-2 and Falcon."
+        },
+        {
+          "question": "How do Chain of Thought (CoT) and ReAct differ?",
+          "answer": "CoT prompts intermediate reasoning steps; ReAct alternates reasoning, actions and observations",
+          "priority": "high",
+          "topic": "Advanced LLMs (8%)",
+          "options": [
+            "CoT prompts intermediate reasoning steps; ReAct alternates reasoning, actions and observations",
+            "CoT calls tools; ReAct only writes reasoning steps",
+            "Both update model weights",
+            "CoT is few-shot; ReAct is a stemmer",
+            "ReAct is only a delimiter"
+          ],
+          "explanation": "Chain of thought asks for intermediate reasoning. ReAct means Reason + Act: the model produces reasoning, actions such as tool calls, and observations. Few-shot prompting puts a few demonstrations in the prompt and does not update weights."
+        },
+        {
+          "question": "In LangChain, how does an agent differ from a chain?",
+          "answer": "A chain is a fixed sequence of steps; an agent uses the Large Language Model (LLM) to decide which actions and tools to use, and in what order",
+          "priority": "high",
+          "topic": "Advanced LLMs (8%)",
+          "options": [
+            "A chain is a fixed sequence of steps; an agent uses the Large Language Model (LLM) to decide which actions and tools to use, and in what order",
+            "A chain decides tools; an agent is a fixed sequence",
+            "Both are vector stores",
+            "An agent cannot use tools",
+            "A chain is only a user interface"
+          ],
+          "explanation": "Chains are predetermined sequences of Large Language Model (LLM) calls. Agents use the LLM as a reasoning engine that chooses actions and tools. Tool choice can follow ReAct, using tool descriptions."
+        },
+        {
+          "question": "Which of these are prompt-engineering principles?\n1. Clear instructions\n2. Split complex tasks into subtasks\n3. Use delimiters",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "Advanced LLMs (8%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "Prompt-engineering principles are clear instructions, split complex tasks into subtasks, ask for justification, generate many outputs and pick the best, repeat instructions at the end of long prompts, and use delimiters."
+        },
+        {
+          "question": "How do discriminative and generative models differ?",
+          "answer": "Discriminative models learn the decision boundary or P(label | input); generative models learn the data distribution and can generate",
+          "priority": "high",
+          "topic": "Generative AI and LLMs (7%)",
+          "options": [
+            "Discriminative models learn the decision boundary or P(label | input); generative models learn the data distribution and can generate",
+            "Discriminative models generate text; generative models only classify",
+            "Both only learn P(label | input)",
+            "Generative models need less compute and are easier to explain",
+            "Discriminative models cannot be used for diagnosis or fraud"
+          ],
+          "explanation": "Discriminative models focus on the boundary between classes and suit high-stakes classification. Generative models learn how data is produced. Discriminative models need less compute and can be explained post-hoc, for example with SHapley Additive exPlanations (SHAP)."
+        },
+        {
+          "question": "Match each generative family.\n1. Variational Autoencoder (VAE) — encoder compresses to a latent representation, decoder reconstructs\n2. Diffusion — add Gaussian noise, then learn to remove it\n3. Generative Adversarial Network (GAN) — generator and discriminator in a zero-sum game",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "Generative AI and LLMs (7%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "Generative families include GANs, VAEs, diffusion models and autoregressive transformers. VAEs are good at separating patterns and weaker on image quality. Diffusion models produce diverse, high-fidelity images."
+        },
+        {
+          "question": "Bidirectional Encoder Representations from Transformers (BERT), Generative Pre-trained Transformer 3 (GPT-3) and Text-to-Text Transfer Transformer (T5) are:",
+          "answer": "BERT encoder-only for understanding; GPT-3 decoder-only for generation; T5 encoder-decoder for text-to-text tasks",
+          "priority": "high",
+          "topic": "Generative AI and LLMs (7%)",
+          "options": [
+            "BERT encoder-only for understanding; GPT-3 decoder-only for generation; T5 encoder-decoder for text-to-text tasks",
+            "BERT decoder-only; GPT-3 encoder-only; T5 a Convolutional Neural Network (CNN)",
+            "All three encoder-only",
+            "All three Generative Adversarial Networks (GANs)",
+            "BERT a robot controller; GPT-3 a vector store; T5 a stemmer"
+          ],
+          "explanation": "BERT is designed for Natural Language Understanding (NLU) tasks such as classification, question answering and sentiment. GPT-3 is designed for generation such as completion, summarization and dialogue. T5 frames tasks as text-to-text transformations such as translation, paraphrasing and simplification."
+        },
+        {
+          "question": "Why does a transformer need positional encoding?",
+          "answer": "The transformer has no inherent sense of word order, unlike a Recurrent Neural Network (RNN)",
+          "priority": "high",
+          "topic": "Generative AI and LLMs (7%)",
+          "options": [
+            "The transformer has no inherent sense of word order, unlike a Recurrent Neural Network (RNN)",
+            "Positional encoding replaces the loss function",
+            "It is required only for Convolutional Neural Networks (CNNs)",
+            "It removes the need for attention",
+            "It stores non-parametric documents"
+          ],
+          "explanation": "The transformer does not have an inherent sense of word order, unlike RNNs, so positional encodings supply order. Self-attention then weighs tokens in the sequence."
+        },
+        {
+          "question": "Masked self-attention in a transformer decoder is used so that:",
+          "answer": "The decoder cannot see future tokens",
+          "priority": "high",
+          "topic": "Generative AI and LLMs (7%)",
+          "options": [
+            "The decoder cannot see future tokens",
+            "The encoder ignores the input",
+            "The model skips positional encoding",
+            "The generator and discriminator reach equilibrium",
+            "Stop words are removed"
+          ],
+          "explanation": "The decoder uses masked self-attention so it cannot look at future tokens. Attention weights come from the scaled dot-product of queries and keys, and multi-head attention runs several attention computations."
+        },
+        {
+          "question": "How do top-k sampling and nucleus (top-p) sampling differ?",
+          "answer": "Top-k keeps the k most likely next tokens; top-p keeps a subset whose probabilities cumulatively reach p",
+          "priority": "high",
+          "topic": "Generative AI and LLMs (7%)",
+          "options": [
+            "Top-k keeps the k most likely next tokens; top-p keeps a subset whose probabilities cumulatively reach p",
+            "Top-k keeps a cumulative probability mass; top-p keeps a fixed count k",
+            "Both update model weights",
+            "Top-k is a stemmer; top-p is a tokenizer",
+            "Both are Generative Adversarial Network (GAN) losses"
+          ],
+          "explanation": "The model produces a probability distribution over the next token. Top-k limits the choice to the k most likely tokens. Nucleus or top-p sampling chooses from tokens that cumulatively make up probability p. Generation is autoregressive, one token at a time."
+        },
+        {
+          "question": "How do DALL-E and Contrastive Language-Image Pretraining (CLIP) differ?",
+          "answer": "DALL-E is encoder-decoder text-to-image generation; CLIP is encoder-only and scores how well text and image match",
+          "priority": "high",
+          "topic": "Generative AI and LLMs (7%)",
+          "options": [
+            "DALL-E is encoder-decoder text-to-image generation; CLIP is encoder-only and scores how well text and image match",
+            "DALL-E is encoder-only caption matching; CLIP generates images autoregressively",
+            "Both are Recurrent Neural Networks (RNNs)",
+            "Both are robot controllers",
+            "DALL-E is a vector database; CLIP is a stemmer"
+          ],
+          "explanation": "DALL-E uses a text encoder and an image decoder for text-to-image generation. CLIP uses a visual encoder and a text encoder in a shared embedding space, for caption matching, scoring, moderation and retrieval."
+        },
+        {
+          "question": "A team must add this month’s private policy documents to a chatbot without retraining. The better fit is:",
+          "answer": "Retrieval-Augmented Generation (RAG), which adds knowledge through the input without changing weights",
+          "priority": "high",
+          "topic": "RAG (7%)",
+          "options": [
+            "Retrieval-Augmented Generation (RAG), which adds knowledge through the input without changing weights",
+            "Full-Model Fine-Tuning (FMFT), which updates every parameter",
+            "Training a new model from scratch",
+            "Mode collapse",
+            "Stop-word removal only"
+          ],
+          "explanation": "RAG retrieves external data and puts it in the prompt. It suits new, private or changing factual knowledge. Fine-tuning changes weights and is better for skills, style or domain adaptation than for factual recall."
+        },
+        {
+          "question": "How do Full-Model Fine-Tuning (FMFT) and Parameter-Efficient Fine-Tuning (PEFT) differ?",
+          "answer": "FMFT updates all parameters; PEFT updates only some parameters, at less cost, time and data",
+          "priority": "high",
+          "topic": "RAG (7%)",
+          "options": [
+            "FMFT updates all parameters; PEFT updates only some parameters, at less cost, time and data",
+            "PEFT updates all parameters; FMFT updates none",
+            "Both leave weights unchanged, like prompting",
+            "FMFT is a vector store; PEFT is a tokenizer",
+            "PEFT is only for Convolutional Neural Networks (CNNs)"
+          ],
+          "explanation": "FMFT further trains a foundation model and updates all parameters. PEFT updates only some parameters and can reach similar results with far less cost, time and data."
+        },
+        {
+          "question": "In a Retrieval-Augmented Generation (RAG) system, indexing is usually done:",
+          "answer": "Offline, before the user query; retrieval and generation then run at query time",
+          "priority": "high",
+          "topic": "RAG (7%)",
+          "options": [
+            "Offline, before the user query; retrieval and generation then run at query time",
+            "Only after the user has already received the answer",
+            "By updating every model weight",
+            "Inside the discriminator of a Generative Adversarial Network (GAN)",
+            "By stemming the question only"
+          ],
+          "explanation": "Indexing loads, splits, embeds and stores documents, and these steps are often done offline. Retrieval embeds the question, searches the vector store, and generation uses the retrieved context."
+        },
+        {
+          "question": "Put these indexing steps in order: embed chunks, split documents, load documents, store embeddings.",
+          "answer": "Load, split, embed, store",
+          "priority": "high",
+          "topic": "RAG (7%)",
+          "options": [
+            "Load, split, embed, store",
+            "Embed, load, store, split",
+            "Store, embed, split, load",
+            "Split, store, load, embed",
+            "Load, embed, store, split"
+          ],
+          "explanation": "Indexing loads documents, splits them into chunks, embeds the chunks, and stores the embeddings in a vector store. A typical pipeline uses a web loader, chunk size and overlap, OpenAI embeddings and Chroma."
+        },
+        {
+          "question": "A context window is:",
+          "answer": "The maximum number of tokens a model can process in one pass, fixed at training",
+          "priority": "high",
+          "topic": "RAG (7%)",
+          "options": [
+            "The maximum number of tokens a model can process in one pass, fixed at training",
+            "The number of documents in a vector store",
+            "The learning rate schedule",
+            "The number of Generative Adversarial Network (GAN) modes",
+            "The robot control-loop frequency"
+          ],
+          "explanation": "The context window is the max tokens a model can take in one pass. It is fixed at training and has grown over time. Gemini 1.5 Pro is about 1 million tokens, and tokens are not the same as words."
+        },
+        {
+          "question": "Vector store versus vector database: which statement is correct?",
+          "answer": "All vector databases are vector stores, but not all vector stores are full databases",
+          "priority": "high",
+          "topic": "RAG (7%)",
+          "options": [
+            "All vector databases are vector stores, but not all vector stores are full databases",
+            "All vector stores are full databases, but no vector database is a vector store",
+            "They are unrelated to embeddings",
+            "A vector store can only hold images",
+            "A vector database cannot do similarity search"
+          ],
+          "explanation": "Every vector database is a vector store, but not every vector store is a full database. Vectors or embeddings represent data, and similarity is closeness in that space."
+        },
+        {
+          "question": "Why is LangGraph recommended over a simple chain for an agent?",
+          "answer": "LangGraph supports cyclical graphs (loops) and built-in memory",
+          "priority": "high",
+          "topic": "RAG (7%)",
+          "options": [
+            "LangGraph supports cyclical graphs (loops) and built-in memory",
+            "LangGraph removes the need for a Large Language Model (LLM)",
+            "LangGraph is only a stemming library",
+            "LangGraph cannot use tools",
+            "LangGraph is a robot operating system"
+          ],
+          "explanation": "LangGraph extends LangChain Expression Language (LCEL) for agent workflows. It adds cycles and memory, which a fixed chain does not. It is recommended over the older AgentExecutor. Nodes and edges, including conditional loops, pass shared agent state."
+        },
+        {
+          "question": "In the Machine Learning (ML) lifecycle, which stage comes after model monitoring?",
+          "answer": "Business metric tracking",
+          "priority": "high",
+          "topic": "ML architectures, tools and platforms (6%)",
+          "options": [
+            "Business metric tracking",
+            "Data collection only",
+            "Tokenization",
+            "Region proposal",
+            "Byte Pair Encoding (BPE)"
+          ],
+          "explanation": "The lifecycle is business problem understanding and ML problem framing, data understanding and preparation, model training and evaluation, deployment, monitoring, then business metric tracking."
+        },
+        {
+          "question": "How do AutoRegressive Integrated Moving Average (ARIMA) and Deep Autoregressive (DeepAR) differ?",
+          "answer": "ARIMA uses past values, differencing and past errors on one series; DeepAR is a Recurrent Neural Network (RNN) forecaster for many related series and can use covariates such as prices and holidays",
+          "priority": "high",
+          "topic": "ML architectures, tools and platforms (6%)",
+          "options": [
+            "ARIMA uses past values, differencing and past errors on one series; DeepAR is a Recurrent Neural Network (RNN) forecaster for many related series and can use covariates such as prices and holidays",
+            "ARIMA is a Convolutional Neural Network (CNN); DeepAR is a stemmer",
+            "DeepAR differences one series only; ARIMA needs thousands of related series",
+            "Both are vector databases",
+            "Both are robot controllers"
+          ],
+          "explanation": "ARIMA is autoregressive, integrated (differencing to make the series stationary) and moving average. DeepAR forecasts many related time series and can use related covariates."
+        },
+        {
+          "question": "Collaborative filtering’s cold-start problem means:",
+          "answer": "The model struggles with new users or items that have no history",
+          "priority": "high",
+          "topic": "ML architectures, tools and platforms (6%)",
+          "options": [
+            "The model struggles with new users or items that have no history",
+            "The Graphics Processing Unit (GPU) is too cold to train",
+            "The learning rate starts at zero forever",
+            "A Generative Adversarial Network (GAN) has reached equilibrium",
+            "A robot missed one soft real-time deadline"
+          ],
+          "explanation": "Collaborative filtering recommends items liked by users with similar preferences. It struggles with new users or items, can create filter bubbles, and suffers from sparse user-item data. Matrix factorization learns user and item embeddings."
+        },
+        {
+          "question": "Match each serving tool.\n1. TensorFlow Serving — production serving for TensorFlow models\n2. TorchServe — serving PyTorch models\n3. Triton Inference Server — performance-focused serving across many frameworks, cloud, data center and edge",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "ML architectures, tools and platforms (6%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "Serving tools include TensorFlow Serving, TorchServe, KFServing, Seldon Core and Triton. KFServing and Seldon Core are multi-framework Kubernetes servers; Seldon Core supports traffic splits such as a 75/25 canary."
+        },
+        {
+          "question": "Apache Airflow is used to:",
+          "answer": "Author, schedule and monitor multi-step workflows defined as Directed Acyclic Graphs (DAGs)",
+          "priority": "high",
+          "topic": "ML architectures, tools and platforms (6%)",
+          "options": [
+            "Author, schedule and monitor multi-step workflows defined as Directed Acyclic Graphs (DAGs)",
+            "Store embeddings for similarity search",
+            "Replace a Convolutional Neural Network (CNN)",
+            "Tokenize text with Byte Pair Encoding (BPE)",
+            "Control a robot’s motors"
+          ],
+          "explanation": "Airflow authors, schedules and monitors workflows as Directed Acyclic Graphs (DAGs). Kubeflow Pipelines is another workflow tool. Kubeflow itself is an open-source Machine Learning (ML) platform on Kubernetes with Jupyter notebooks."
+        },
+        {
+          "question": "Match each data service.\n1. Amazon Web Services (AWS) Lake Formation — build and manage data lakes with fine-grained access control\n2. Kinesis Firehose — streaming ingestion\n3. AWS Glue Data Catalog — catalog data in the lake",
+          "answer": "1, 2 and 3",
+          "priority": "high",
+          "topic": "ML architectures, tools and platforms (6%)",
+          "options": [
+            "1 only",
+            "1 and 2",
+            "2 and 3",
+            "1 and 3",
+            "1, 2 and 3"
+          ],
+          "explanation": "Lake Formation handles data-lake storage and access control, Kinesis Firehose handles streaming ingestion, Glue handles batch ingestion and ETL, and the Glue Data Catalog handles cataloging. Feature stores such as Feast and Hopsworks manage reusable features."
+        }
+      ]
     }
   ]
 }
