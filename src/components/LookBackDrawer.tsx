@@ -39,7 +39,8 @@ export function LookBackDrawer({ title, cards, onClose }: Props) {
                   {showAnswer ? 'Answer' : `Card ${index + 1}`}
                   {isHighPriority(card) ? <span className="priority-tag">Priority</span> : null}
                 </span>
-                <strong>{showAnswer ? card.answer : card.question}</strong>
+                <strong className="question-text">{showAnswer ? card.answer : card.question}</strong>
+                {showAnswer && card.explanation ? <span className="muted">{card.explanation}</span> : null}
                 <span className="muted">{showAnswer ? 'Tap to see the question' : 'Tap to flip'}</span>
               </button>
             )

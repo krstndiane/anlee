@@ -84,7 +84,12 @@ export function StudyScreen({
     if (!needle) return order
     return order.filter((index) => {
       const card = deck.cards[index]
-      return card.question.toLowerCase().includes(needle) || card.answer.toLowerCase().includes(needle)
+      return (
+        card.question.toLowerCase().includes(needle) ||
+        card.answer.toLowerCase().includes(needle) ||
+        (card.explanation ?? '').toLowerCase().includes(needle) ||
+        (card.options ?? []).some((option) => option.toLowerCase().includes(needle))
+      )
     })
   }, [deck.cards, order, query])
 
@@ -176,11 +181,19 @@ export function StudyScreen({
                   Question · tap to flip
                   {isHighPriority(card) ? <span className="priority-tag">Priority</span> : null}
                 </div>
-                <h2>{card.question}</h2>
+                <h2 className="question-text">{card.question}</h2>
+                {card.options?.length ? (
+                  <ol className="study-options">
+                    {card.options.map((option) => (
+                      <li key={option}>{option}</li>
+                    ))}
+                  </ol>
+                ) : null}
               </div>
               <div className="study-face back">
                 <div className="kicker">Answer · tap to flip</div>
                 <h2>{card.answer}</h2>
+                {card.explanation ? <p className="study-explanation">{card.explanation}</p> : null}
               </div>
             </button>
           </div>

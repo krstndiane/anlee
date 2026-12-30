@@ -8,6 +8,7 @@ export const ROUND_SIZE = 15
 export const decks: Deck[] = data.decks
 
 export const STUDY_ORDER: { id: string; dateLabel: string }[] = [
+  { id: 'focus-what-to-really-study', dateLabel: 'recommended · start here' },
   { id: 'day-1', dateLabel: 'done Dec 28-29' },
   { id: 'day-2', dateLabel: 'Dec 29' },
   { id: 'test-taker-priorities', dateLabel: 'daily from Dec 30' },
@@ -19,6 +20,8 @@ export const STUDY_ORDER: { id: string; dateLabel: string }[] = [
   { id: 'day-6', dateLabel: 'Jan 4' },
   { id: 'day-7', dateLabel: 'Jan 5' },
 ]
+
+export const FOCUS_DECK_ID = 'focus-what-to-really-study'
 
 export function studyDecks(): Deck[] {
   return STUDY_ORDER.map((item) => getDeck(item.id)).filter((deck): deck is Deck => Boolean(deck))
