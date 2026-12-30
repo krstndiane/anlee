@@ -486,12 +486,13 @@ button {
 
 .study-options {
   margin: 12px 0 0;
-  padding-left: 1.2rem;
+  padding-left: 1.1rem;
   display: grid;
   gap: 6px;
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.35;
+  list-style: disc;
 }
 
 .study-explanation {
@@ -590,7 +591,7 @@ button {
 }
 
 .study-card {
-  min-height: 280px;
+  min-height: 420px;
   padding: 0;
   perspective: 1200px;
   background: transparent;
@@ -602,7 +603,7 @@ button {
   position: relative;
   display: block;
   width: 100%;
-  min-height: 320px;
+  min-height: 460px;
   transform-style: preserve-3d;
   transition: transform 0.45s ease;
 }
@@ -621,6 +622,7 @@ button {
   padding: 20px 16px;
   box-shadow: var(--shadow);
   overflow: auto;
+  text-align: left;
 }
 
 .study-face.back {

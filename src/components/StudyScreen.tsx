@@ -183,11 +183,11 @@ export function StudyScreen({
                 </div>
                 <h2 className="question-text">{card.question}</h2>
                 {card.options?.length ? (
-                  <ol className="study-options">
+                  <ul className="study-options">
                     {card.options.map((option) => (
                       <li key={option}>{option}</li>
                     ))}
-                  </ol>
+                  </ul>
                 ) : null}
               </div>
               <div className="study-face back">
